@@ -54,34 +54,38 @@ LibraryManagement/
 │   ├── week_01_requirement_analysis.sql
 │   ├── ...
 │   └── week_15_integration_testing_and_reports.sql
-└── docs/                                              # Weekly study guides + complete formal project report
-    ├── COMPLETE_PROJECT_DOCUMENTATION.md              # Full project report (SRS, 3-Schema, Data Dictionary, 3NF, Tests)
-    ├── week_01_requirement_analysis.md
+├── docs/                                              # Weekly study guides + complete formal project report
+│   ├── COMPLETE_PROJECT_DOCUMENTATION.md              # Full project report (SRS, 3-Schema, Data Dictionary, 3NF, Tests)
+│   ├── week_01_requirement_analysis.md
+│   ├── ...
+│   └── week_15_integration_testing_and_deployment.md
+└── output/                                            # Executed SQL Developer / Oracle output PDFs (Weeks 01–15)
+    ├── week_01_output.pdf
     ├── ...
-    └── week_15_integration_testing_and_deployment.md
+    └── week_15_output.pdf
 ```
 
 ---
 
-## Complete 15-Week Curriculum, SQL & Documentation
+## Complete 15-Week Curriculum, SQL, Documentation & Outputs
 
-| Week | Module Title | Oracle SQL Script | Documentation |
-| :---: | :--- | :--- | :--- |
-| **01** | Requirement Analysis & SRS | [`week_01_requirement_analysis.sql`](sql/week_01_requirement_analysis.sql) | [Week 01 Guide](docs/week_01_requirement_analysis.md) |
-| **02** | Entities, Attributes & Three-Schema Architecture | [`week_02_entities_and_attributes.sql`](sql/week_02_entities_and_attributes.sql) | [Week 02 Guide](docs/week_02_entities_and_database_architecture.md) |
-| **03** | ER Model, Cardinality & 3NF Normalization | [`week_03_er_model_and_normalization.sql`](sql/week_03_er_model_and_normalization.sql) | [Week 03 Guide](docs/week_03_er_model_and_normalization.md) |
-| **04** | Oracle `XEPDB1` Setup, Tablespaces & Users | [`week_04_oracle_setup_and_security.sql`](sql/week_04_oracle_setup_and_security.sql) | [Week 04 Guide](docs/week_04_oracle_environment_and_setup.md) |
-| **05** | Core Tables & Integrity Constraints (DDL) | [`week_05_ddl_tables_and_constraints.sql`](sql/week_05_ddl_tables_and_constraints.sql) | [Week 05 Guide](docs/week_05_ddl_tables_and_constraints.md) |
-| **06** | Sample Data Population & DML Transactions | [`week_06_dml_sample_data.sql`](sql/week_06_dml_sample_data.sql) | [Week 06 Guide](docs/week_06_dml_and_sample_data.md) |
-| **07** | Basic SQL Queries, Operators & Functions | [`week_07_basic_queries_and_functions.sql`](sql/week_07_basic_queries_and_functions.sql) | [Week 07 Guide](docs/week_07_basic_queries_and_functions.md) |
-| **08** | Aggregate Functions, `GROUP BY` & Reports | [`week_08_aggregate_queries_and_reports.sql`](sql/week_08_aggregate_queries_and_reports.sql) | [Week 08 Guide](docs/week_08_aggregate_queries_and_reports.md) |
-| **09** | Joins, Set Operators & Role Security (DCL) | [`week_09_joins_set_operations_and_dcl.sql`](sql/week_09_joins_set_operations_and_dcl.sql) | [Week 09 Guide](docs/week_09_joins_set_operations_and_dcl.md) |
-| **10** | PL/SQL Fundamentals & Control Structures | [`week_10_plsql_fundamentals.sql`](sql/week_10_plsql_fundamentals.sql) | [Week 10 Guide](docs/week_10_plsql_fundamentals.md) |
-| **11** | PL/SQL Cursors & Exception Handling | [`week_11_cursors_and_exceptions.sql`](sql/week_11_cursors_and_exceptions.sql) | [Week 11 Guide](docs/week_11_cursors_and_exceptions.md) |
-| **12** | ACID Transactions & Circulation Workflows | [`week_12_transactions_and_workflows.sql`](sql/week_12_transactions_and_workflows.sql) | [Week 12 Guide](docs/week_12_transactions_and_workflows.md) |
-| **13** | Stored Procedures, Functions & Collections | [`week_13_procedures_and_functions.sql`](sql/week_13_procedures_and_functions.sql) | [Week 13 Guide](docs/week_13_procedures_and_functions.md) |
-| **14** | Sequences, Triggers, Packages, Views & Indexes | [`week_14_sequences_triggers_and_packages.sql`](sql/week_14_sequences_triggers_and_packages.sql) | [Week 14 Guide](docs/week_14_packages_triggers_and_views.md) |
-| **15** | System Integration, Testing & Final Reports | [`week_15_integration_testing_and_reports.sql`](sql/week_15_integration_testing_and_reports.sql) | [Week 15 Guide](docs/week_15_integration_testing_and_deployment.md) |
+| Week | Module Title | Oracle SQL Script | Documentation | Output PDF |
+| :---: | :--- | :--- | :--- | :--- |
+| **01** | Requirement Analysis & SRS | [`week_01_requirement_analysis.sql`](sql/week_01_requirement_analysis.sql) | [Week 01 Guide](docs/week_01_requirement_analysis.md) | [Week 01 Output](output/week_01_output.pdf) |
+| **02** | Entities, Attributes & Three-Schema Architecture | [`week_02_entities_and_attributes.sql`](sql/week_02_entities_and_attributes.sql) | [Week 02 Guide](docs/week_02_entities_and_database_architecture.md) | [Week 02 Output](output/week_02_output.pdf) |
+| **03** | ER Model, Cardinality & 3NF Normalization | [`week_03_er_model_and_normalization.sql`](sql/week_03_er_model_and_normalization.sql) | [Week 03 Guide](docs/week_03_er_model_and_normalization.md) | [Week 03 Output](output/week_03_output.pdf) |
+| **04** | Oracle `XEPDB1` Setup, Tablespaces & Users | [`week_04_oracle_setup_and_security.sql`](sql/week_04_oracle_setup_and_security.sql) | [Week 04 Guide](docs/week_04_oracle_environment_and_setup.md) | [Week 04 Output](output/week_04_output.pdf) |
+| **05** | Core Tables & Integrity Constraints (DDL) | [`week_05_ddl_tables_and_constraints.sql`](sql/week_05_ddl_tables_and_constraints.sql) | [Week 05 Guide](docs/week_05_ddl_tables_and_constraints.md) | [Week 05 Output](output/week_05_output.pdf) |
+| **06** | Sample Data Population & DML Transactions | [`week_06_dml_sample_data.sql`](sql/week_06_dml_sample_data.sql) | [Week 06 Guide](docs/week_06_dml_and_sample_data.md) | [Week 06 Output](output/week_06_output.pdf) |
+| **07** | Basic SQL Queries, Operators & Functions | [`week_07_basic_queries_and_functions.sql`](sql/week_07_basic_queries_and_functions.sql) | [Week 07 Guide](docs/week_07_basic_queries_and_functions.md) | [Week 07 Output](output/week_07_output.pdf) |
+| **08** | Aggregate Functions, `GROUP BY` & Reports | [`week_08_aggregate_queries_and_reports.sql`](sql/week_08_aggregate_queries_and_reports.sql) | [Week 08 Guide](docs/week_08_aggregate_queries_and_reports.md) | [Week 08 Output](output/week_08_output.pdf) |
+| **09** | Joins, Set Operators & Role Security (DCL) | [`week_09_joins_set_operations_and_dcl.sql`](sql/week_09_joins_set_operations_and_dcl.sql) | [Week 09 Guide](docs/week_09_joins_set_operations_and_dcl.md) | [Week 09 Output](output/week_09_output.pdf) |
+| **10** | PL/SQL Fundamentals & Control Structures | [`week_10_plsql_fundamentals.sql`](sql/week_10_plsql_fundamentals.sql) | [Week 10 Guide](docs/week_10_plsql_fundamentals.md) | [Week 10 Output](output/week_10_output.pdf) |
+| **11** | PL/SQL Cursors & Exception Handling | [`week_11_cursors_and_exceptions.sql`](sql/week_11_cursors_and_exceptions.sql) | [Week 11 Guide](docs/week_11_cursors_and_exceptions.md) | [Week 11 Output](output/week_11_output.pdf) |
+| **12** | ACID Transactions & Circulation Workflows | [`week_12_transactions_and_workflows.sql`](sql/week_12_transactions_and_workflows.sql) | [Week 12 Guide](docs/week_12_transactions_and_workflows.md) | [Week 12 Output](output/week_12_output.pdf) |
+| **13** | Stored Procedures, Functions & Collections | [`week_13_procedures_and_functions.sql`](sql/week_13_procedures_and_functions.sql) | [Week 13 Guide](docs/week_13_procedures_and_functions.md) | [Week 13 Output](output/week_13_output.pdf) |
+| **14** | Sequences, Triggers, Packages, Views & Indexes | [`week_14_sequences_triggers_and_packages.sql`](sql/week_14_sequences_triggers_and_packages.sql) | [Week 14 Guide](docs/week_14_packages_triggers_and_views.md) | [Week 14 Output](output/week_14_output.pdf) |
+| **15** | System Integration, Testing & Final Reports | [`week_15_integration_testing_and_reports.sql`](sql/week_15_integration_testing_and_reports.sql) | [Week 15 Guide](docs/week_15_integration_testing_and_deployment.md) | [Week 15 Output](output/week_15_output.pdf) |
 
 > **Full Formal Report:** Read [`docs/COMPLETE_PROJECT_DOCUMENTATION.md`](docs/COMPLETE_PROJECT_DOCUMENTATION.md) for the complete consolidated project specification, data dictionary, 3NF proof, and test matrix.
 
