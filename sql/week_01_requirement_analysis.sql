@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 01 : REQUIREMENT ANALYSIS, SYSTEM SCOPE & BUSINESS RULES
+-- WEEK 01 : REQUIREMENT ANALYSIS, SYSTEM SCOPE and BUSINESS RULES
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Active Oracle connection (SQL*Plus / SQL Developer / SQLcl)
 -- =============================================================================
@@ -33,12 +33,12 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('=================================================================');
     DBMS_OUTPUT.PUT_LINE(' System Actors   : Administrator, Librarian, Student/Faculty, DBA');
     DBMS_OUTPUT.PUT_LINE(' Core Modules    :');
-    DBMS_OUTPUT.PUT_LINE('   1. Catalog & Physical Inventory  -> CATEGORY, PUBLISHER, AUTHOR,');
+    DBMS_OUTPUT.PUT_LINE('   1. Catalog and Physical Inventory  -> CATEGORY, PUBLISHER, AUTHOR,');
     DBMS_OUTPUT.PUT_LINE('                                       BOOK, BOOK_AUTHOR, BOOK_COPY');
-    DBMS_OUTPUT.PUT_LINE('   2. Members & Portal Security     -> MEMBER, APP_ROLE, USER_ACCOUNT');
-    DBMS_OUTPUT.PUT_LINE('   3. Circulation & Library Policy  -> BOOK_ISSUE, BOOK_RETURN,');
+    DBMS_OUTPUT.PUT_LINE('   2. Members and Portal Security     -> MEMBER, APP_ROLE, USER_ACCOUNT');
+    DBMS_OUTPUT.PUT_LINE('   3. Circulation and Library Policy  -> BOOK_ISSUE, BOOK_RETURN,');
     DBMS_OUTPUT.PUT_LINE('                                       LIBRARY_POLICY');
-    DBMS_OUTPUT.PUT_LINE('   4. Fines & Payment Reconciliation-> FINE, FINE_PAYMENT');
+    DBMS_OUTPUT.PUT_LINE('   4. Fines and Payment Reconciliation-> FINE, FINE_PAYMENT');
     DBMS_OUTPUT.PUT_LINE('-----------------------------------------------------------------');
     DBMS_OUTPUT.PUT_LINE(' Key Business Rules:');
     DBMS_OUTPUT.PUT_LINE('   - Only ACTIVE members and AVAILABLE copies can participate in loans.');

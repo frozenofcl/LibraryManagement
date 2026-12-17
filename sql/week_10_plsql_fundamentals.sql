@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 10 : PL/SQL FUNDAMENTALS, CONTROL STRUCTURES & EMBEDDED SQL
+-- WEEK 10 : PL/SQL FUNDAMENTALS, CONTROL STRUCTURES and EMBEDDED SQL
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Weeks 05 and 06 executed
 -- =============================================================================
@@ -17,7 +17,7 @@ SET LINESIZE 180;
 SET FEEDBACK ON;
 
 -- ---------------------------------------------------------------------------
--- 1. ANONYMOUS BLOCK, VARIABLES, CONSTANTS & %TYPE
+-- 1. ANONYMOUS BLOCK, VARIABLES, CONSTANTS and %TYPE
 -- ---------------------------------------------------------------------------
 DECLARE
     C_PROJECT_NAME CONSTANT VARCHAR2(60) := 'ONLINE LIBRARY MANAGEMENT SYSTEM';
@@ -74,7 +74,7 @@ END;
 /
 
 -- ---------------------------------------------------------------------------
--- 4. SIMPLE CASE & SEARCHED CASE STATEMENTS
+-- 4. SIMPLE CASE and SEARCHED CASE STATEMENTS
 -- ---------------------------------------------------------------------------
 DECLARE
     V_ACCESSION   BOOK_COPY.ACCESSION_NO%TYPE;
@@ -105,7 +105,7 @@ END;
 /
 
 -- ---------------------------------------------------------------------------
--- 5. ITERATIVE CONSTRUCTS: BASIC LOOP, WHILE LOOP, FOR & NESTED LOOPS
+-- 5. ITERATIVE CONSTRUCTS: BASIC LOOP, WHILE LOOP, FOR and NESTED LOOPS
 -- ---------------------------------------------------------------------------
 DECLARE
     V_COUNTER NUMBER := 1;
@@ -132,7 +132,7 @@ END;
 /
 
 -- ---------------------------------------------------------------------------
--- 6. NESTED BLOCKS & EMBEDDED DML WITH SQL%ROWCOUNT
+-- 6. NESTED BLOCKS and EMBEDDED DML WITH SQL%ROWCOUNT
 -- ---------------------------------------------------------------------------
 DECLARE
     V_TOTAL_TITLES NUMBER;

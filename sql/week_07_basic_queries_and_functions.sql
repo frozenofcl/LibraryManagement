@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 07 : BASIC SQL QUERIES, OPERATORS & BUILT-IN ORACLE FUNCTIONS
+-- WEEK 07 : BASIC SQL QUERIES, OPERATORS and BUILT-IN ORACLE FUNCTIONS
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Weeks 05 and 06 executed
 -- =============================================================================
@@ -15,7 +15,7 @@ SET LINESIZE 180;
 SET FEEDBACK ON;
 
 -- ---------------------------------------------------------------------------
--- 1. BASIC FILTERING, COMPARISON & LOGICAL OPERATORS
+-- 1. BASIC FILTERING, COMPARISON and LOGICAL OPERATORS
 -- ---------------------------------------------------------------------------
 SELECT MEMBER_NO, FIRST_NAME, LAST_NAME, MEMBER_TYPE, STATUS
 FROM MEMBER
@@ -53,7 +53,7 @@ FROM BOOK
 WHERE NOT CATEGORY_ID = 1;
 
 -- ---------------------------------------------------------------------------
--- 2. ARITHMETIC EXPRESSIONS & DERIVED COLUMNS
+-- 2. ARITHMETIC EXPRESSIONS and DERIVED COLUMNS
 -- ---------------------------------------------------------------------------
 SELECT BOOK_ID,
        TITLE,
@@ -118,7 +118,7 @@ FROM MEMBER
 ORDER BY MEMBER_ID;
 
 -- ---------------------------------------------------------------------------
--- 5. NUMBER, DATE & CONVERSION FUNCTIONS
+-- 5. NUMBER, DATE and CONVERSION FUNCTIONS
 -- ---------------------------------------------------------------------------
 SELECT ROUND(123.456, 2) AS ROUND_VAL,
        TRUNC(123.456, 2) AS TRUNC_VAL,

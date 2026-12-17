@@ -1,8 +1,8 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 05 : CORE TABLES, KEYS & INTEGRITY CONSTRAINTS (DDL)
+-- WEEK 05 : CORE TABLES, KEYS and INTEGRITY CONSTRAINTS (DDL)
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Week 04 environment & schema owner prepared (LIB_ADMIN)
+-- Prereq  : Week 04 environment and schema owner prepared (LIB_ADMIN)
 -- =============================================================================
 --
 -- Creates all 14 normalized (3NF) core tables in parent-first dependency
@@ -114,7 +114,7 @@ CREATE TABLE LIBRARY_POLICY (
 );
 
 -- ---------------------------------------------------------------------------
--- 2. CATALOG & INVENTORY TABLES
+-- 2. CATALOG and INVENTORY TABLES
 -- ---------------------------------------------------------------------------
 CREATE TABLE BOOK (
     BOOK_ID           NUMBER(10)     NOT NULL,
@@ -157,7 +157,7 @@ CREATE TABLE BOOK_COPY (
 );
 
 -- ---------------------------------------------------------------------------
--- 3. USER ACCOUNTS & SECURITY TABLE
+-- 3. USER ACCOUNTS and SECURITY TABLE
 -- ---------------------------------------------------------------------------
 CREATE TABLE USER_ACCOUNT (
     USER_ID         NUMBER(10)     NOT NULL,
@@ -176,7 +176,7 @@ CREATE TABLE USER_ACCOUNT (
 );
 
 -- ---------------------------------------------------------------------------
--- 4. CIRCULATION & FINE LEDGER TABLES
+-- 4. CIRCULATION and FINE LEDGER TABLES
 -- ---------------------------------------------------------------------------
 CREATE TABLE BOOK_ISSUE (
     ISSUE_ID       NUMBER(10)    NOT NULL,

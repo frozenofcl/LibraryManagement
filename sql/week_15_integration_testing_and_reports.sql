@@ -1,13 +1,13 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 15 : SYSTEM INTEGRATION, VALIDATION SUITE & FINAL REPORTS
+-- WEEK 15 : SYSTEM INTEGRATION, VALIDATION SUITE and FINAL REPORTS
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 11g+ SQL*Plus
 -- Prereq  : Weeks 05 through 14 executed
 -- =============================================================================
 --
 -- End-to-end verification script checking schema integrity, object validity,
 -- duplicate keys, active-loan consistency, fine reconciliation, controlled
--- negative tests for triggers/packages, live circulation & audit trigger tests,
+-- negative tests for triggers/packages, live circulation and audit trigger tests,
 -- and final management reports.
 -- =============================================================================
 
@@ -18,7 +18,7 @@ SET PAGESIZE 100;
 SET FEEDBACK ON;
 
 -- ---------------------------------------------------------------------------
--- 1. SCHEMA & OBJECT COMPILATION VALIDATION
+-- 1. SCHEMA and OBJECT COMPILATION VALIDATION
 -- ---------------------------------------------------------------------------
 -- Expected: 0 rows (no invalid objects)
 SELECT OBJECT_NAME, OBJECT_TYPE, STATUS
@@ -33,7 +33,7 @@ WHERE STATUS <> 'ENABLED'
 ORDER BY TABLE_NAME, CONSTRAINT_NAME;
 
 -- ---------------------------------------------------------------------------
--- 2. DATA INTEGRITY & BUSINESS-KEY CONSISTENCY CHECKS
+-- 2. DATA INTEGRITY and BUSINESS-KEY CONSISTENCY CHECKS
 -- ---------------------------------------------------------------------------
 -- Check duplicate natural keys (Expected: 0 rows each)
 SELECT MEMBER_NO, COUNT(*) FROM MEMBER GROUP BY MEMBER_NO HAVING COUNT(*) > 1;
@@ -59,10 +59,10 @@ JOIN BOOK_ISSUE I ON I.ISSUE_ID = R.ISSUE_ID
 WHERE I.ISSUE_STATUS NOT IN ('RETURNED', 'LOST');
 
 -- ---------------------------------------------------------------------------
--- 3. CONTROLLED NEGATIVE TESTS (Verify Triggers, Constraints & Business Rules)
+-- 3. CONTROLLED NEGATIVE TESTS (Verify Triggers, Constraints and Business Rules)
 -- ---------------------------------------------------------------------------
 BEGIN
-    DBMS_OUTPUT.PUT_LINE('=== RUNNING NEGATIVE SECURITY & INTEGRITY TESTS ===');
+    DBMS_OUTPUT.PUT_LINE('=== RUNNING NEGATIVE SECURITY and INTEGRITY TESTS ===');
 
     -- Test 1: Zero/Negative Book Price rejected by TRG_BOOK_PRICE_CHECK
     BEGIN
@@ -107,7 +107,7 @@ END;
 /
 
 -- ---------------------------------------------------------------------------
--- 4. LIVE INTEGRATED CIRCULATION & AUDIT TRIGGER TEST
+-- 4. LIVE INTEGRATED CIRCULATION and AUDIT TRIGGER TEST
 -- ---------------------------------------------------------------------------
 -- Issue Copy 2 to Member 5 via PKG_CIRCULATION, renew once, then return cleanly
 BEGIN
@@ -142,7 +142,7 @@ FROM MEMBER_AUDIT
 ORDER BY AUDIT_ID;
 
 -- ---------------------------------------------------------------------------
--- 5. FINAL MANAGEMENT REPORTS & PACKAGE REPORT EXECUTION
+-- 5. FINAL MANAGEMENT REPORTS and PACKAGE REPORT EXECUTION
 -- ---------------------------------------------------------------------------
 SELECT * FROM VW_AVAILABLE_BOOKS ORDER BY TITLE;
 SELECT * FROM VW_CURRENT_ISSUES  ORDER BY DUE_DATE;

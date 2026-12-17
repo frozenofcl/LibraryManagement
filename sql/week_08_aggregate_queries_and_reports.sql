@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 08 : AGGREGATE FUNCTIONS, GROUP BY, HAVING & ANALYTICAL REPORTS
+-- WEEK 08 : AGGREGATE FUNCTIONS, GROUP BY, HAVING and ANALYTICAL REPORTS
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Weeks 05 and 06 executed
 -- =============================================================================
@@ -30,7 +30,7 @@ SELECT COUNT(*)           AS CATALOG_TITLES,
 FROM BOOK;
 
 -- ---------------------------------------------------------------------------
--- 2. GROUP BY & HAVING ON CATALOG & INVENTORY
+-- 2. GROUP BY and HAVING ON CATALOG and INVENTORY
 -- ---------------------------------------------------------------------------
 -- Books per category (including categories with zero books via LEFT JOIN)
 SELECT C.CATEGORY_ID,
@@ -70,7 +70,7 @@ GROUP BY B.BOOK_ID, B.TITLE, B.PRICE
 ORDER BY B.BOOK_ID;
 
 -- ---------------------------------------------------------------------------
--- 3. MEMBER, CIRCULATION & OVERDUE ANALYTICS
+-- 3. MEMBER, CIRCULATION and OVERDUE ANALYTICS
 -- ---------------------------------------------------------------------------
 SELECT MEMBER_TYPE,
        STATUS,
@@ -97,7 +97,7 @@ WHERE ISSUE_STATUS = 'ISSUED'
   AND DUE_DATE < TRUNC(SYSDATE);
 
 -- ---------------------------------------------------------------------------
--- 4. FINE & PAYMENT COLLECTION SUMMARIES
+-- 4. FINE and PAYMENT COLLECTION SUMMARIES
 -- ---------------------------------------------------------------------------
 SELECT FINE_STATUS,
        COUNT(*) AS FINE_COUNT,

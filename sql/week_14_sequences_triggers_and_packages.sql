@@ -1,12 +1,12 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 14 : SEQUENCES, TRIGGERS, PACKAGES, VIEWS & PERFORMANCE INDEXES
+-- WEEK 14 : SEQUENCES, TRIGGERS, PACKAGES, VIEWS and PERFORMANCE INDEXES
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 11g+ SQL*Plus
 -- Prereq  : Weeks 05, 06, and 13 executed
 -- =============================================================================
 --
 -- Creates 14 sequences, 13 BEFORE INSERT key-generation triggers, the
--- MEMBER_AUDIT table & trigger, book price validation trigger, compound
+-- MEMBER_AUDIT table and trigger, book price validation trigger, compound
 -- payment-validation trigger, PKG_CIRCULATION, PKG_REPORTS, 10 indexes
 -- (including a function-based active-loan unique index), and 3 reporting views.
 -- =============================================================================
@@ -173,7 +173,7 @@ END;
 /
 
 -- ---------------------------------------------------------------------------
--- 3. AUDIT TABLE & BUSINESS VALIDATION TRIGGERS
+-- 3. AUDIT TABLE and BUSINESS VALIDATION TRIGGERS
 -- ---------------------------------------------------------------------------
 CREATE TABLE MEMBER_AUDIT (
     AUDIT_ID     NUMBER(10)    NOT NULL,
@@ -256,7 +256,7 @@ END TRG_PAYMENT_VALIDATE;
 /
 
 -- ---------------------------------------------------------------------------
--- 4. PL/SQL PACKAGES: PKG_CIRCULATION & PKG_REPORTS
+-- 4. PL/SQL PACKAGES: PKG_CIRCULATION and PKG_REPORTS
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE PACKAGE PKG_CIRCULATION AS
     PROCEDURE ISSUE_BOOK(P_MEMBER_ID NUMBER, P_COPY_ID NUMBER, P_STAFF_ID NUMBER);
@@ -564,7 +564,7 @@ LEFT JOIN FINE_PAYMENT P ON P.FINE_ID  = F.FINE_ID
 GROUP BY F.FINE_ID, F.ISSUE_ID, M.MEMBER_NO, M.FIRST_NAME, M.LAST_NAME, F.AMOUNT, F.FINE_STATUS;
 
 -- ---------------------------------------------------------------------------
--- 7. OPTIONAL ROLE GRANTS FOR REPORTING VIEWS & PACKAGES
+-- 7. OPTIONAL ROLE GRANTS FOR REPORTING VIEWS and PACKAGES
 -- ---------------------------------------------------------------------------
 -- GRANT SELECT ON VW_AVAILABLE_BOOKS TO LIB_READ_ROLE;
 -- GRANT SELECT ON VW_CURRENT_ISSUES  TO LIB_STAFF_ROLE;

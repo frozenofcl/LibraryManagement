@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 03 : ER MODELING, CARDINALITY MAPPING & 3NF NORMALIZATION
+-- WEEK 03 : ER MODELING, CARDINALITY MAPPING and 3NF NORMALIZATION
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Week 02 conceptual entity inventory
 -- =============================================================================
@@ -17,9 +17,9 @@ SET PAGESIZE 100;
 
 BEGIN
     DBMS_OUTPUT.PUT_LINE('=================================================================');
-    DBMS_OUTPUT.PUT_LINE(' WEEK 03 - NORMALIZATION & CARDINALITY VERIFICATION SUMMARY');
+    DBMS_OUTPUT.PUT_LINE(' WEEK 03 - NORMALIZATION and CARDINALITY VERIFICATION SUMMARY');
     DBMS_OUTPUT.PUT_LINE('=================================================================');
-    DBMS_OUTPUT.PUT_LINE(' [1NF] Atomicity & No Repeating Groups:');
+    DBMS_OUTPUT.PUT_LINE(' [1NF] Atomicity and No Repeating Groups:');
     DBMS_OUTPUT.PUT_LINE('   - Split Member full name into FIRST_NAME + LAST_NAME.');
     DBMS_OUTPUT.PUT_LINE('   - Moved multi-valued authors out of BOOK into BOOK_AUTHOR.');
     DBMS_OUTPUT.PUT_LINE('   - Moved multi-copy stock tracking into individual BOOK_COPY rows.');

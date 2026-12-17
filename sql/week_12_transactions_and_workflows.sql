@@ -1,12 +1,12 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 12 : TRANSACTION CONTROL & ATOMIC CIRCULATION WORKFLOWS
+-- WEEK 12 : TRANSACTION CONTROL and ATOMIC CIRCULATION WORKFLOWS
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Weeks 05 and 06 executed
 -- =============================================================================
 --
 -- Demonstrates SAVEPOINT, partial ROLLBACK, COMMIT, row-level locking via
--- SELECT ... FOR UPDATE, consistency audits, and complete atomic Issue &
+-- SELECT ... FOR UPDATE, consistency audits, and complete atomic Issue  and 
 -- Return PL/SQL workflows using LIBRARY_POLICY rules.
 -- =============================================================================
 
@@ -16,7 +16,7 @@ SET LINESIZE 180;
 SET FEEDBACK ON;
 
 -- ---------------------------------------------------------------------------
--- 1. SAVEPOINT, PARTIAL ROLLBACK & COMMIT PRACTICE
+-- 1. SAVEPOINT, PARTIAL ROLLBACK and COMMIT PRACTICE
 -- ---------------------------------------------------------------------------
 SAVEPOINT W12_START;
 

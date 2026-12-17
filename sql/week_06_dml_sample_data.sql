@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 06 : SAMPLE DATA POPULATION, DML & TRANSACTION PRACTICE
+-- WEEK 06 : SAMPLE DATA POPULATION, DML and TRANSACTION PRACTICE
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Week 05 core tables created
 -- =============================================================================
@@ -19,7 +19,7 @@ SET LINESIZE 180;
 SET PAGESIZE 100;
 
 -- ---------------------------------------------------------------------------
--- 1. MASTER & LOOKUP DATA
+-- 1. MASTER and LOOKUP DATA
 -- ---------------------------------------------------------------------------
 INSERT INTO CATEGORY (CATEGORY_ID, CATEGORY_NAME, DESCRIPTION) VALUES
     (1, 'Database Systems', 'Relational modeling, SQL, PL/SQL, and transaction processing');
@@ -101,7 +101,7 @@ INSERT INTO BOOK_COPY (COPY_ID, BOOK_ID, ACCESSION_NO, LOCATION_CODE, COPY_STATU
     (9, 7, 'ACC-MATH-001', 'RACK-E1', 'DAMAGED',   DATE '2026-03-01');
 
 -- ---------------------------------------------------------------------------
--- 3. MEMBERS, ROLES, USER ACCOUNTS & LIBRARY POLICY
+-- 3. MEMBERS, ROLES, USER ACCOUNTS and LIBRARY POLICY
 -- ---------------------------------------------------------------------------
 INSERT INTO MEMBER (MEMBER_ID, MEMBER_NO, FIRST_NAME, LAST_NAME, MEMBER_TYPE, DEPARTMENT, EMAIL, PHONE, ADDRESS, JOIN_DATE, STATUS) VALUES
     (1, '24CT001', 'Arun',    'Kumar',   'STUDENT', 'Computer Technology', 'arun.kumar@college.edu',  '9000010001', 'Erode, TN',      DATE '2026-06-01', 'ACTIVE');
@@ -137,7 +137,7 @@ INSERT INTO LIBRARY_POLICY (POLICY_ID, POLICY_NAME, LOAN_DAYS, MAX_ACTIVE_LOANS,
     (1, 'Standard Academic Loan Policy', 14, 3, 5.00, 1, DATE '2026-01-01', 'Y');
 
 -- ---------------------------------------------------------------------------
--- 4. CIRCULATION TRANSACTIONS, RETURNS, FINES & PAYMENTS
+-- 4. CIRCULATION TRANSACTIONS, RETURNS, FINES and PAYMENTS
 -- ---------------------------------------------------------------------------
 -- Issue 1: Returned on time (no fine)
 INSERT INTO BOOK_ISSUE (ISSUE_ID, MEMBER_ID, COPY_ID, ISSUE_DATE, DUE_DATE, ISSUED_BY, ISSUE_STATUS, RENEWAL_COUNT) VALUES
@@ -155,15 +155,15 @@ INSERT INTO BOOK_ISSUE (ISSUE_ID, MEMBER_ID, COPY_ID, ISSUE_DATE, DUE_DATE, ISSU
 INSERT INTO BOOK_ISSUE (ISSUE_ID, MEMBER_ID, COPY_ID, ISSUE_DATE, DUE_DATE, ISSUED_BY, ISSUE_STATUS, RENEWAL_COUNT) VALUES
     (4, 1, 8, DATE '2026-10-12', DATE '2026-10-26', 2, 'RETURNED', 1);
 
--- Issue 5: Currently ISSUED & OVERDUE (Copy 3)
+-- Issue 5: Currently ISSUED and OVERDUE (Copy 3)
 INSERT INTO BOOK_ISSUE (ISSUE_ID, MEMBER_ID, COPY_ID, ISSUE_DATE, DUE_DATE, ISSUED_BY, ISSUE_STATUS, RENEWAL_COUNT) VALUES
     (5, 1, 3, DATE '2026-11-01', DATE '2026-11-15', 2, 'ISSUED', 0);
 
--- Issue 6: Currently ISSUED & OVERDUE (Copy 5)
+-- Issue 6: Currently ISSUED and OVERDUE (Copy 5)
 INSERT INTO BOOK_ISSUE (ISSUE_ID, MEMBER_ID, COPY_ID, ISSUE_DATE, DUE_DATE, ISSUED_BY, ISSUE_STATUS, RENEWAL_COUNT) VALUES
     (6, 2, 5, DATE '2026-11-20', DATE '2026-12-04', 2, 'ISSUED', 0);
 
--- Issue 7: Currently ISSUED & active (Copy 7, due in future relative to SYSDATE)
+-- Issue 7: Currently ISSUED and active (Copy 7, due in future relative to SYSDATE)
 INSERT INTO BOOK_ISSUE (ISSUE_ID, MEMBER_ID, COPY_ID, ISSUE_DATE, DUE_DATE, ISSUED_BY, ISSUE_STATUS, RENEWAL_COUNT) VALUES
     (7, 3, 7, TRUNC(SYSDATE) - 3, TRUNC(SYSDATE) + 11, 2, 'ISSUED', 0);
 
@@ -194,7 +194,7 @@ INSERT INTO FINE_PAYMENT (PAYMENT_ID, FINE_ID, PAYMENT_DATE, AMOUNT, PAYMENT_MOD
 COMMIT;
 
 -- ---------------------------------------------------------------------------
--- 5. DML PRACTICE: INSERT, UPDATE, DELETE & TRANSACTION ROLLBACK
+-- 5. DML PRACTICE: INSERT, UPDATE, DELETE and TRANSACTION ROLLBACK
 -- ---------------------------------------------------------------------------
 -- Insert temporary test member, update phone, then cleanly delete or rollback
 INSERT INTO MEMBER (MEMBER_ID, MEMBER_NO, FIRST_NAME, LAST_NAME, MEMBER_TYPE, DEPARTMENT, EMAIL, PHONE, JOIN_DATE, STATUS) VALUES

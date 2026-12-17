@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 04 : ORACLE ENVIRONMENT SETUP, TABLESPACES, USERS & PRIVILEGES
+-- WEEK 04 : ORACLE ENVIRONMENT SETUP, TABLESPACES, USERS and PRIVILEGES
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Oracle Database installed; DBA privileges for commented DBA block
 -- =============================================================================

@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 02 : ENTITIES, ATTRIBUTES, SCHEMAS & THREE-SCHEMA ARCHITECTURE
+-- WEEK 02 : ENTITIES, ATTRIBUTES, SCHEMAS and THREE-SCHEMA ARCHITECTURE
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Week 01 environment check
 -- =============================================================================
@@ -28,7 +28,7 @@ SELECT 'Physical Layer (Indexes)' AS ARCHITECTURE_LEVEL,
        COUNT(*) AS OBJECT_COUNT
 FROM USER_INDEXES;
 
--- 2. Print Conceptual Entity & Attribute Blueprint (14 Core Entities)
+-- 2. Print Conceptual Entity and Attribute Blueprint (14 Core Entities)
 BEGIN
     DBMS_OUTPUT.PUT_LINE('=================================================================');
     DBMS_OUTPUT.PUT_LINE(' WEEK 02 - CONCEPTUAL ENTITY INVENTORY (14 CORE ENTITIES)');

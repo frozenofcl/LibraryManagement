@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 09 : RELATIONAL JOINS, SET OPERATORS & DATABASE SECURITY (DCL)
+-- WEEK 09 : RELATIONAL JOINS, SET OPERATORS and DATABASE SECURITY (DCL)
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Weeks 05 and 06 executed
 -- =============================================================================
@@ -124,7 +124,7 @@ SELECT MEMBER_ID
 FROM BOOK_ISSUE;
 
 -- ---------------------------------------------------------------------------
--- 3. ROLES, OBJECT PRIVILEGES & DCL (Run as LIB_ADMIN after Week 04 setup)
+-- 3. ROLES, OBJECT PRIVILEGES and DCL (Run as LIB_ADMIN after Week 04 setup)
 -- ---------------------------------------------------------------------------
 /*
 -- Create application database roles

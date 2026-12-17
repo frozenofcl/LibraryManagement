@@ -1,6 +1,6 @@
 -- =============================================================================
 -- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 11 : PL/SQL CURSORS & EXCEPTION HANDLING
+-- WEEK 11 : PL/SQL CURSORS and EXCEPTION HANDLING
 -- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
 -- Prereq  : Weeks 05 and 06 executed
 -- =============================================================================
@@ -66,7 +66,7 @@ END;
 /
 
 -- ---------------------------------------------------------------------------
--- 3. CURSOR FOR LOOP & PARAMETERIZED CURSOR
+-- 3. CURSOR FOR LOOP and PARAMETERIZED CURSOR
 -- ---------------------------------------------------------------------------
 DECLARE
     CURSOR C_MEMBER_LOANS(P_MEMBER_ID NUMBER) IS
@@ -111,7 +111,7 @@ END;
 /
 
 -- ---------------------------------------------------------------------------
--- 5. SELECT ... FOR UPDATE & WHERE CURRENT OF (Safe Rollback Demo)
+-- 5. SELECT ... FOR UPDATE and WHERE CURRENT OF (Safe Rollback Demo)
 -- ---------------------------------------------------------------------------
 DECLARE
     CURSOR C_CAT1_BOOKS IS
@@ -133,7 +133,7 @@ END;
 /
 
 -- ---------------------------------------------------------------------------
--- 6. PREDEFINED & USER-DEFINED EXCEPTION HANDLING
+-- 6. PREDEFINED and USER-DEFINED EXCEPTION HANDLING
 -- ---------------------------------------------------------------------------
 DECLARE
     V_TITLE BOOK.TITLE%TYPE;
