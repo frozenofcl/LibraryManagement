@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2425" height="1140" viewBox="0 0 2425 1140">
+  <defs>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="2425" height="1140" fill="#FFFFFF"/>
+  <rect width="2425" height="1140" fill="url(#grid2)"/>
+
+  <rect x="40" y="18" width="2345" height="54" rx="10" fill="#0F172A"/>
+  <text x="1212.5" y="44" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF" letter-spacing="0.7">
+    ONLINE LIBRARY MANAGEMENT SYSTEM — 3NF RELATIONAL SCHEMA DIAGRAM
+  </text>
+  <text x="1212.5" y="62" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#94A3B8">
+    Oracle 21c XE / SQL*Plus Physical Tables, Data Types, Constraints &amp; Foreign Key Topology
+  </text>
+
+  <g id="connectors"><polyline points="360,170 405,170 405,307 450,307" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="366" y1="164" x2="366" y2="176" stroke="#2563EB" stroke-width="2"/>
+<line x1="371" y1="164" x2="371" y2="176" stroke="#2563EB" stroke-width="2"/>
+<line x1="438" y1="307" x2="450" y2="300" stroke="#2563EB" stroke-width="2"/>
+<line x1="438" y1="307" x2="450" y2="314" stroke="#2563EB" stroke-width="2"/>
+<circle cx="432" cy="307" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<polyline points="360,415 405,415 405,329 450,329" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="366" y1="409" x2="366" y2="421" stroke="#2563EB" stroke-width="2"/>
+<line x1="371" y1="409" x2="371" y2="421" stroke="#2563EB" stroke-width="2"/>
+<line x1="438" y1="329" x2="450" y2="322" stroke="#2563EB" stroke-width="2"/>
+<line x1="438" y1="329" x2="450" y2="336" stroke="#2563EB" stroke-width="2"/>
+<circle cx="432" cy="329" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<polyline points="790,165 880,165" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="796" y1="159" x2="796" y2="171" stroke="#2563EB" stroke-width="2"/>
+<line x1="801" y1="159" x2="801" y2="171" stroke="#2563EB" stroke-width="2"/>
+<line x1="868" y1="165" x2="880" y2="158" stroke="#2563EB" stroke-width="2"/>
+<line x1="868" y1="165" x2="880" y2="172" stroke="#2563EB" stroke-width="2"/>
+<circle cx="862" cy="165" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<polyline points="1030,340 1030,200" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1024" y1="334" x2="1036" y2="334" stroke="#2563EB" stroke-width="2"/>
+<line x1="1024" y1="329" x2="1036" y2="329" stroke="#2563EB" stroke-width="2"/>
+<line x1="1030" y1="212" x2="1023" y2="200" stroke="#2563EB" stroke-width="2"/>
+<line x1="1030" y1="212" x2="1037" y2="200" stroke="#2563EB" stroke-width="2"/>
+<circle cx="1030" cy="218" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<polyline points="620,368 620,520" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="626" y1="374" x2="614" y2="374" stroke="#2563EB" stroke-width="2"/>
+<line x1="626" y1="379" x2="614" y2="379" stroke="#2563EB" stroke-width="2"/>
+<line x1="620" y1="508" x2="627" y2="520" stroke="#2563EB" stroke-width="2"/>
+<line x1="620" y1="508" x2="613" y2="520" stroke="#2563EB" stroke-width="2"/>
+<circle cx="620" cy="502" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<polyline points="790,595 1270,595" fill="none" stroke="#B45309" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="796" y1="589" x2="796" y2="601" stroke="#B45309" stroke-width="2"/>
+<line x1="801" y1="589" x2="801" y2="601" stroke="#B45309" stroke-width="2"/>
+<line x1="1258" y1="595" x2="1270" y2="588" stroke="#B45309" stroke-width="2"/>
+<line x1="1258" y1="595" x2="1270" y2="602" stroke="#B45309" stroke-width="2"/>
+<circle cx="1252" cy="595" r="4.5" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<polyline points="1440,379 1440,520" fill="none" stroke="#B45309" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1446" y1="385" x2="1434" y2="385" stroke="#B45309" stroke-width="2"/>
+<line x1="1446" y1="390" x2="1434" y2="390" stroke="#B45309" stroke-width="2"/>
+<line x1="1440" y1="508" x2="1447" y2="520" stroke="#B45309" stroke-width="2"/>
+<line x1="1440" y1="508" x2="1433" y2="520" stroke="#B45309" stroke-width="2"/>
+<circle cx="1440" cy="502" r="4.5" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<polyline points="1610,225 1700,225" fill="none" stroke="#047857" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1616" y1="219" x2="1616" y2="231" stroke="#047857" stroke-width="2"/>
+<circle cx="1626" cy="225" r="4.5" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<line x1="1694" y1="231" x2="1694" y2="219" stroke="#047857" stroke-width="2"/>
+<circle cx="1684" cy="225" r="4.5" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<polyline points="1865,360 1865,305" fill="none" stroke="#047857" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1859" y1="354" x2="1871" y2="354" stroke="#047857" stroke-width="2"/>
+<line x1="1859" y1="349" x2="1871" y2="349" stroke="#047857" stroke-width="2"/>
+<line x1="1865" y1="317" x2="1858" y2="305" stroke="#047857" stroke-width="2"/>
+<line x1="1865" y1="317" x2="1872" y2="305" stroke="#047857" stroke-width="2"/>
+<circle cx="1865" cy="323" r="4.5" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<polyline points="1700,270 1655,270 1655,650 1610,650" fill="none" stroke="#047857" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1694" y1="276" x2="1694" y2="264" stroke="#047857" stroke-width="2"/>
+<line x1="1689" y1="276" x2="1689" y2="264" stroke="#047857" stroke-width="2"/>
+<line x1="1622" y1="650" x2="1610" y2="657" stroke="#047857" stroke-width="2"/>
+<line x1="1622" y1="650" x2="1610" y2="643" stroke="#047857" stroke-width="2"/>
+<circle cx="1628" cy="650" r="4.5" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<polyline points="2030,240 2055,240 2055,632 2030,632" fill="none" stroke="#047857" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="2036" y1="234" x2="2036" y2="246" stroke="#047857" stroke-width="2"/>
+<line x1="2041" y1="234" x2="2041" y2="246" stroke="#047857" stroke-width="2"/>
+<line x1="2042" y1="632" x2="2030" y2="639" stroke="#047857" stroke-width="2"/>
+<line x1="2042" y1="632" x2="2030" y2="625" stroke="#047857" stroke-width="2"/>
+<circle cx="2048" cy="632" r="4.5" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<polyline points="2030,260 2068,260 2068,1066 2030,1066" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="2036" y1="254" x2="2036" y2="266" stroke="#6D28D9" stroke-width="2"/>
+<line x1="2041" y1="254" x2="2041" y2="266" stroke="#6D28D9" stroke-width="2"/>
+<line x1="2042" y1="1066" x2="2030" y2="1073" stroke="#6D28D9" stroke-width="2"/>
+<line x1="2042" y1="1066" x2="2030" y2="1059" stroke="#6D28D9" stroke-width="2"/>
+<circle cx="2048" cy="1066" r="4.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<polyline points="1610,590 1700,590" fill="none" stroke="#B45309" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1616" y1="584" x2="1616" y2="596" stroke="#B45309" stroke-width="2"/>
+<line x1="1621" y1="584" x2="1621" y2="596" stroke="#B45309" stroke-width="2"/>
+<line x1="1694" y1="596" x2="1694" y2="584" stroke="#B45309" stroke-width="2"/>
+<circle cx="1684" cy="590" r="4.5" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<polyline points="1440,734 1440,910" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1446" y1="740" x2="1434" y2="740" stroke="#6D28D9" stroke-width="2"/>
+<line x1="1446" y1="745" x2="1434" y2="745" stroke="#6D28D9" stroke-width="2"/>
+<line x1="1434" y1="904" x2="1446" y2="904" stroke="#6D28D9" stroke-width="2"/>
+<circle cx="1440" cy="894" r="4.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<polyline points="1610,980 1700,980" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1616" y1="974" x2="1616" y2="986" stroke="#6D28D9" stroke-width="2"/>
+<line x1="1621" y1="974" x2="1621" y2="986" stroke="#6D28D9" stroke-width="2"/>
+<line x1="1688" y1="980" x2="1700" y2="973" stroke="#6D28D9" stroke-width="2"/>
+<line x1="1688" y1="980" x2="1700" y2="987" stroke="#6D28D9" stroke-width="2"/>
+<circle cx="1682" cy="980" r="4.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<polyline points="1610,130 1655,130 1655,88 2400,88 2400,610 2375,610" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,5"/></g>
+  <g id="tables"><rect x="53" y="113" width="310" height="109" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="50" y="110" width="310" height="109" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 50 117 Q 50 110 57 110 L 353 110 Q 360 110 360 117 L 360 144 L 50 144 Z" fill="#1D4ED8"/>
+<text x="64" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">CATEGORY</text>
+<rect x="58" y="154" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="70.0" y="164" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="89" y="165" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">CATEGORY_ID</text>
+<text x="350" y="165" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="52" y="172" width="306" height="21" fill="#F8FAFC"/>
+<rect x="58" y="175" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="70.0" y="185" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="89" y="186" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">CATEGORY_NAME</text>
+<text x="350" y="186" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(100) NN</text>
+<text x="89" y="207" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">DESCRIPTION</text>
+<text x="350" y="207" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(500)</text>
+<rect x="53" y="363" width="310" height="151" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="50" y="360" width="310" height="151" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 50 367 Q 50 360 57 360 L 353 360 Q 360 360 360 367 L 360 394 L 50 394 Z" fill="#1D4ED8"/>
+<text x="64" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">PUBLISHER</text>
+<rect x="58" y="404" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="70.0" y="414" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="89" y="415" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">PUBLISHER_ID</text>
+<text x="350" y="415" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="52" y="422" width="306" height="21" fill="#F8FAFC"/>
+<rect x="58" y="425" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="70.0" y="435" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="89" y="436" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PUBLISHER_NAME</text>
+<text x="350" y="436" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(150) NN</text>
+<rect x="58" y="446" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="70.0" y="456" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="89" y="457" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">EMAIL</text>
+<text x="350" y="457" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(120)</text>
+<rect x="52" y="464" width="306" height="21" fill="#F8FAFC"/>
+<text x="89" y="478" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PHONE</text>
+<text x="350" y="478" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(20)</text>
+<text x="89" y="499" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ADDRESS</text>
+<text x="350" y="499" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(300)</text>
+<rect x="453" y="113" width="340" height="256" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="450" y="110" width="340" height="256" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 450 117 Q 450 110 457 110 L 783 110 Q 790 110 790 117 L 790 144 L 450 144 Z" fill="#1D4ED8"/>
+<text x="464" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">BOOK</text>
+<rect x="458" y="154" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="470.0" y="164" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="489" y="165" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">BOOK_ID</text>
+<text x="780" y="165" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="452" y="172" width="336" height="21" fill="#F8FAFC"/>
+<rect x="458" y="175" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="470.0" y="185" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="489" y="186" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ISBN</text>
+<text x="780" y="186" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(20) NN</text>
+<text x="489" y="207" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">TITLE</text>
+<text x="780" y="207" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(250) NN</text>
+<rect x="452" y="214" width="336" height="21" fill="#F8FAFC"/>
+<text x="489" y="228" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">EDITION</text>
+<text x="780" y="228" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(30)</text>
+<text x="489" y="249" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PUBLICATION_YEAR</text>
+<text x="780" y="249" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(4) CK</text>
+<rect x="452" y="256" width="336" height="21" fill="#F8FAFC"/>
+<text x="489" y="270" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">LANGUAGE</text>
+<text x="780" y="270" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(40)</text>
+<text x="489" y="291" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PRICE</text>
+<text x="780" y="291" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(8,2) NN CK</text>
+<rect x="452" y="298" width="336" height="21" fill="#F8FAFC"/>
+<rect x="458" y="301" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="470.0" y="311" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="489" y="312" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">CATEGORY_ID</text>
+<text x="780" y="312" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="458" y="322" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="470.0" y="332" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="489" y="333" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PUBLISHER_ID</text>
+<text x="780" y="333" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10)</text>
+<rect x="452" y="340" width="336" height="21" fill="#F8FAFC"/>
+<text x="489" y="354" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">DESCRIPTION</text>
+<text x="780" y="354" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(1000)</text>
+<rect x="883" y="113" width="300" height="88" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="880" y="110" width="300" height="88" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 880 117 Q 880 110 887 110 L 1173 110 Q 1180 110 1180 117 L 1180 144 L 880 144 Z" fill="#1D4ED8"/>
+<text x="894" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">BOOK_AUTHOR</text>
+<rect x="888" y="154" width="42" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="909.0" y="164" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK,FK</text>
+<text x="937" y="165" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">BOOK_ID</text>
+<text x="1170" y="165" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="882" y="172" width="296" height="21" fill="#F8FAFC"/>
+<rect x="888" y="175" width="42" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="909.0" y="185" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK,FK</text>
+<text x="937" y="186" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">AUTHOR_ID</text>
+<text x="1170" y="186" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="883" y="343" width="300" height="151" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="880" y="340" width="300" height="151" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 880 347 Q 880 340 887 340 L 1173 340 Q 1180 340 1180 347 L 1180 374 L 880 374 Z" fill="#1D4ED8"/>
+<text x="894" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">AUTHOR</text>
+<rect x="888" y="384" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="900.0" y="394" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="919" y="395" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">AUTHOR_ID</text>
+<text x="1170" y="395" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="882" y="402" width="296" height="21" fill="#F8FAFC"/>
+<text x="919" y="416" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">AUTHOR_NAME</text>
+<text x="1170" y="416" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(150) NN</text>
+<rect x="888" y="426" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="900.0" y="436" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="919" y="437" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">EMAIL</text>
+<text x="1170" y="437" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(120)</text>
+<rect x="882" y="444" width="296" height="21" fill="#F8FAFC"/>
+<text x="919" y="458" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">COUNTRY</text>
+<text x="1170" y="458" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(80)</text>
+<text x="919" y="479" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">BIOGRAPHY</text>
+<text x="1170" y="479" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(500)</text>
+<rect x="453" y="523" width="340" height="172" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="450" y="520" width="340" height="172" rx="7" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 450 527 Q 450 520 457 520 L 783 520 Q 790 520 790 527 L 790 554 L 450 554 Z" fill="#1D4ED8"/>
+<text x="464" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">BOOK_COPY</text>
+<rect x="458" y="564" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="470.0" y="574" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="489" y="575" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">COPY_ID</text>
+<text x="780" y="575" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="452" y="582" width="336" height="21" fill="#F8FAFC"/>
+<rect x="458" y="585" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="470.0" y="595" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="489" y="596" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">BOOK_ID</text>
+<text x="780" y="596" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="458" y="606" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="470.0" y="616" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="489" y="617" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ACCESSION_NO</text>
+<text x="780" y="617" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(40) NN</text>
+<rect x="452" y="624" width="336" height="21" fill="#F8FAFC"/>
+<text x="489" y="638" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">LOCATION_CODE</text>
+<text x="780" y="638" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(50)</text>
+<text x="489" y="659" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">COPY_STATUS</text>
+<text x="780" y="659" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(15) NN CK</text>
+<rect x="452" y="666" width="336" height="21" fill="#F8FAFC"/>
+<text x="489" y="680" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ACQUIRED_DATE</text>
+<text x="780" y="680" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE</text>
+<rect x="1273" y="103" width="340" height="277" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="1270" y="100" width="340" height="277" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+<path d="M 1270 107 Q 1270 100 1277 100 L 1603 100 Q 1610 100 1610 107 L 1610 134 L 1270 134 Z" fill="#047857"/>
+<text x="1284" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">MEMBER</text>
+<rect x="1278" y="144" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="1290.0" y="154" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="1309" y="155" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">MEMBER_ID</text>
+<text x="1600" y="155" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1272" y="162" width="336" height="21" fill="#F8FAFC"/>
+<rect x="1278" y="165" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="1290.0" y="175" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="1309" y="176" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">MEMBER_NO</text>
+<text x="1600" y="176" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(30) NN</text>
+<text x="1309" y="197" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">FIRST_NAME</text>
+<text x="1600" y="197" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(80) NN</text>
+<rect x="1272" y="204" width="336" height="21" fill="#F8FAFC"/>
+<text x="1309" y="218" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">LAST_NAME</text>
+<text x="1600" y="218" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(80)</text>
+<text x="1309" y="239" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">MEMBER_TYPE</text>
+<text x="1600" y="239" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(20) NN CK</text>
+<rect x="1272" y="246" width="336" height="21" fill="#F8FAFC"/>
+<text x="1309" y="260" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">DEPARTMENT</text>
+<text x="1600" y="260" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(100)</text>
+<rect x="1278" y="270" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="1290.0" y="280" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="1309" y="281" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">EMAIL</text>
+<text x="1600" y="281" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(120)</text>
+<rect x="1272" y="288" width="336" height="21" fill="#F8FAFC"/>
+<text x="1309" y="302" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PHONE</text>
+<text x="1600" y="302" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(20)</text>
+<text x="1309" y="323" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ADDRESS</text>
+<text x="1600" y="323" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(250)</text>
+<rect x="1272" y="330" width="336" height="21" fill="#F8FAFC"/>
+<text x="1309" y="344" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">JOIN_DATE</text>
+<text x="1600" y="344" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE NN</text>
+<text x="1309" y="365" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">STATUS</text>
+<text x="1600" y="365" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(15) NN CK</text>
+<rect x="1703" y="113" width="330" height="193" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="1700" y="110" width="330" height="193" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+<path d="M 1700 117 Q 1700 110 1707 110 L 2023 110 Q 2030 110 2030 117 L 2030 144 L 1700 144 Z" fill="#047857"/>
+<text x="1714" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">USER_ACCOUNT</text>
+<rect x="1708" y="154" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="1720.0" y="164" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="1739" y="165" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">USER_ID</text>
+<text x="2020" y="165" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1702" y="172" width="326" height="21" fill="#F8FAFC"/>
+<rect x="1708" y="175" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="1720.0" y="185" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="1739" y="186" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">USERNAME</text>
+<text x="2020" y="186" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(50) NN</text>
+<text x="1739" y="207" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PASSWORD_HASH</text>
+<text x="2020" y="207" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(250) NN</text>
+<rect x="1702" y="214" width="326" height="21" fill="#F8FAFC"/>
+<rect x="1708" y="217" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1720.0" y="227" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="1739" y="228" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ROLE_ID</text>
+<text x="2020" y="228" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1708" y="238" width="42" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1729.0" y="248" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">UQ,FK</text>
+<text x="1757" y="249" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">MEMBER_ID</text>
+<text x="2020" y="249" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10)</text>
+<rect x="1702" y="256" width="326" height="21" fill="#F8FAFC"/>
+<text x="1739" y="270" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ACCOUNT_STATUS</text>
+<text x="2020" y="270" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(15) NN CK</text>
+<text x="1739" y="291" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">CREATED_DATE</text>
+<text x="2020" y="291" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE NN</text>
+<rect x="1703" y="363" width="330" height="109" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="1700" y="360" width="330" height="109" rx="7" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+<path d="M 1700 367 Q 1700 360 1707 360 L 2023 360 Q 2030 360 2030 367 L 2030 394 L 1700 394 Z" fill="#047857"/>
+<text x="1714" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">APP_ROLE</text>
+<rect x="1708" y="404" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="1720.0" y="414" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="1739" y="415" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">ROLE_ID</text>
+<text x="2020" y="415" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1702" y="422" width="326" height="21" fill="#F8FAFC"/>
+<rect x="1708" y="425" width="24" height="14.5" rx="3" fill="#E2E8F0"/>
+<text x="1720.0" y="435" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#334155">UQ</text>
+<text x="1739" y="436" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ROLE_NAME</text>
+<text x="2020" y="436" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(30) NN CK</text>
+<text x="1739" y="457" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">DESCRIPTION</text>
+<text x="2020" y="457" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(200)</text>
+<rect x="1273" y="523" width="340" height="214" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="1270" y="520" width="340" height="214" rx="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+<path d="M 1270 527 Q 1270 520 1277 520 L 1603 520 Q 1610 520 1610 527 L 1610 554 L 1270 554 Z" fill="#B45309"/>
+<text x="1284" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">BOOK_ISSUE</text>
+<rect x="1278" y="564" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="1290.0" y="574" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="1309" y="575" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">ISSUE_ID</text>
+<text x="1600" y="575" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1272" y="582" width="336" height="21" fill="#F8FAFC"/>
+<rect x="1278" y="585" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1290.0" y="595" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="1309" y="596" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">MEMBER_ID</text>
+<text x="1600" y="596" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1278" y="606" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1290.0" y="616" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="1309" y="617" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">COPY_ID</text>
+<text x="1600" y="617" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1272" y="624" width="336" height="21" fill="#F8FAFC"/>
+<text x="1309" y="638" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ISSUE_DATE</text>
+<text x="1600" y="638" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE NN</text>
+<text x="1309" y="659" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">DUE_DATE</text>
+<text x="1600" y="659" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE NN CK</text>
+<rect x="1272" y="666" width="336" height="21" fill="#F8FAFC"/>
+<rect x="1278" y="669" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1290.0" y="679" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="1309" y="680" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ISSUED_BY</text>
+<text x="1600" y="680" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<text x="1309" y="701" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ISSUE_STATUS</text>
+<text x="1600" y="701" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(15) NN CK</text>
+<rect x="1272" y="708" width="336" height="21" fill="#F8FAFC"/>
+<text x="1309" y="722" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">RENEWAL_COUNT</text>
+<text x="1600" y="722" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(2) NN CK</text>
+<rect x="1703" y="543" width="330" height="172" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="1700" y="540" width="330" height="172" rx="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+<path d="M 1700 547 Q 1700 540 1707 540 L 2023 540 Q 2030 540 2030 547 L 2030 574 L 1700 574 Z" fill="#B45309"/>
+<text x="1714" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">BOOK_RETURN</text>
+<rect x="1708" y="584" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="1720.0" y="594" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="1739" y="595" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">RETURN_ID</text>
+<text x="2020" y="595" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1702" y="602" width="326" height="21" fill="#F8FAFC"/>
+<rect x="1708" y="605" width="42" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1729.0" y="615" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">UQ,FK</text>
+<text x="1757" y="616" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ISSUE_ID</text>
+<text x="2020" y="616" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<text x="1739" y="637" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">RETURN_DATE</text>
+<text x="2020" y="637" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE NN</text>
+<rect x="1702" y="644" width="326" height="21" fill="#F8FAFC"/>
+<rect x="1708" y="647" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1720.0" y="657" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="1739" y="658" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">RECEIVED_BY</text>
+<text x="2020" y="658" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<text x="1739" y="679" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">COPY_CONDITION</text>
+<text x="2020" y="679" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(15) NN CK</text>
+<rect x="1702" y="686" width="326" height="21" fill="#F8FAFC"/>
+<text x="1739" y="700" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">REMARKS</text>
+<text x="2020" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(500)</text>
+<rect x="1273" y="913" width="340" height="172" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="1270" y="910" width="340" height="172" rx="7" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+<path d="M 1270 917 Q 1270 910 1277 910 L 1603 910 Q 1610 910 1610 917 L 1610 944 L 1270 944 Z" fill="#6D28D9"/>
+<text x="1284" y="932" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">FINE</text>
+<rect x="1278" y="954" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="1290.0" y="964" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="1309" y="965" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">FINE_ID</text>
+<text x="1600" y="965" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1272" y="972" width="336" height="21" fill="#F8FAFC"/>
+<rect x="1278" y="975" width="42" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1299.0" y="985" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">UQ,FK</text>
+<text x="1327" y="986" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ISSUE_ID</text>
+<text x="1600" y="986" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<text x="1309" y="1007" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ASSESSED_DATE</text>
+<text x="1600" y="1007" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE NN</text>
+<rect x="1272" y="1014" width="336" height="21" fill="#F8FAFC"/>
+<text x="1309" y="1028" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">OVERDUE_DAYS</text>
+<text x="1600" y="1028" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(5) NN CK</text>
+<text x="1309" y="1049" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">AMOUNT</text>
+<text x="1600" y="1049" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10,2) NN CK</text>
+<rect x="1272" y="1056" width="336" height="21" fill="#F8FAFC"/>
+<text x="1309" y="1070" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">FINE_STATUS</text>
+<text x="1600" y="1070" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(15) NN CK</text>
+<rect x="1703" y="913" width="330" height="193" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="1700" y="910" width="330" height="193" rx="7" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+<path d="M 1700 917 Q 1700 910 1707 910 L 2023 910 Q 2030 910 2030 917 L 2030 944 L 1700 944 Z" fill="#6D28D9"/>
+<text x="1714" y="932" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">FINE_PAYMENT</text>
+<rect x="1708" y="954" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="1720.0" y="964" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="1739" y="965" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">PAYMENT_ID</text>
+<text x="2020" y="965" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="1702" y="972" width="326" height="21" fill="#F8FAFC"/>
+<rect x="1708" y="975" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1720.0" y="985" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="1739" y="986" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">FINE_ID</text>
+<text x="2020" y="986" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<text x="1739" y="1007" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PAYMENT_DATE</text>
+<text x="2020" y="1007" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE NN</text>
+<rect x="1702" y="1014" width="326" height="21" fill="#F8FAFC"/>
+<text x="1739" y="1028" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">AMOUNT</text>
+<text x="2020" y="1028" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10,2) NN CK</text>
+<text x="1739" y="1049" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">PAYMENT_MODE</text>
+<text x="2020" y="1049" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(20) NN CK</text>
+<rect x="1702" y="1056" width="326" height="21" fill="#F8FAFC"/>
+<text x="1739" y="1070" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">REFERENCE_NO</text>
+<text x="2020" y="1070" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(80)</text>
+<rect x="1708" y="1080" width="24" height="14.5" rx="3" fill="#E0E7FF"/>
+<text x="1720.0" y="1090" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#3730A3">FK</text>
+<text x="1739" y="1091" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">RECEIVED_BY</text>
+<text x="2020" y="1091" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="2088" y="113" width="290" height="214" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="2085" y="110" width="290" height="214" rx="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+<path d="M 2085 117 Q 2085 110 2092 110 L 2368 110 Q 2375 110 2375 117 L 2375 144 L 2085 144 Z" fill="#B45309"/>
+<text x="2099" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">LIBRARY_POLICY</text>
+<rect x="2093" y="154" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="2105.0" y="164" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="2124" y="165" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">POLICY_ID</text>
+<text x="2365" y="165" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="2087" y="172" width="286" height="21" fill="#F8FAFC"/>
+<text x="2124" y="186" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">POLICY_NAME</text>
+<text x="2365" y="186" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(100)</text>
+<text x="2124" y="207" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">LOAN_DAYS</text>
+<text x="2365" y="207" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(3) NN</text>
+<rect x="2087" y="214" width="286" height="21" fill="#F8FAFC"/>
+<text x="2124" y="228" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">MAX_ACTIVE_LOANS</text>
+<text x="2365" y="228" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(3)</text>
+<text x="2124" y="249" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">FINE_PER_DAY</text>
+<text x="2365" y="249" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(8,2)</text>
+<rect x="2087" y="256" width="286" height="21" fill="#F8FAFC"/>
+<text x="2124" y="270" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">MAX_RENEWALS</text>
+<text x="2365" y="270" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(2)</text>
+<text x="2124" y="291" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">EFFECTIVE_FROM</text>
+<text x="2365" y="291" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE NN</text>
+<rect x="2087" y="298" width="286" height="21" fill="#F8FAFC"/>
+<text x="2124" y="312" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ACTIVE_FLAG</text>
+<text x="2365" y="312" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">CHAR(1) CK</text>
+<rect x="2088" y="543" width="290" height="193" rx="7" fill="#0F172A" opacity="0.07"/>
+<rect x="2085" y="540" width="290" height="193" rx="7" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<path d="M 2085 547 Q 2085 540 2092 540 L 2368 540 Q 2375 540 2375 547 L 2375 574 L 2085 574 Z" fill="#475569"/>
+<text x="2099" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">MEMBER_AUDIT</text>
+<rect x="2093" y="584" width="24" height="14.5" rx="3" fill="#FEF08A"/>
+<text x="2105.0" y="594" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#854D0E">PK</text>
+<text x="2124" y="595" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#0F172A">AUDIT_ID</text>
+<text x="2365" y="595" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10) NN</text>
+<rect x="2087" y="602" width="286" height="21" fill="#F8FAFC"/>
+<text x="2124" y="616" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">MEMBER_ID</text>
+<text x="2365" y="616" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">NUMBER(10)</text>
+<text x="2124" y="637" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ACTION_TYPE</text>
+<text x="2365" y="637" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(10)</text>
+<rect x="2087" y="644" width="286" height="21" fill="#F8FAFC"/>
+<text x="2124" y="658" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">OLD_STATUS</text>
+<text x="2365" y="658" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(15)</text>
+<text x="2124" y="679" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">NEW_STATUS</text>
+<text x="2365" y="679" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(15)</text>
+<rect x="2087" y="686" width="286" height="21" fill="#F8FAFC"/>
+<text x="2124" y="700" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ACTION_DATE</text>
+<text x="2365" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">DATE</text>
+<text x="2124" y="721" font-family="Consolas, monospace" font-size="11.2" font-weight="500" fill="#0F172A">ACTION_USER</text>
+<text x="2365" y="721" text-anchor="end" font-family="Consolas, monospace" font-size="10.2" fill="#64748B">VARCHAR2(30)</text></g>
+  <g id="legend">
+    <rect x="50" y="850" width="1130" height="250" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <rect x="50" y="850" width="1130" height="34" rx="10" fill="#0F172A"/>
+    <rect x="50" y="872" width="1130" height="12" fill="#0F172A"/>
+    <text x="615" y="872" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">RELATIONAL SCHEMA LEGEND (CROW'S FOOT NOTATION &amp; ORACLE TYPES)</text>
+
+    <text x="80" y="916" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#854D0E">PK</text>
+    <text x="125" y="916" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">Primary Key</text>
+
+    <text x="80" y="946" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#3730A3">FK</text>
+    <text x="125" y="946" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">Foreign Key</text>
+
+    <text x="80" y="976" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#334155">UQ</text>
+    <text x="125" y="976" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">Unique Constraint</text>
+
+    <text x="80" y="1006" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#334155">NN / CK</text>
+    <text x="150" y="1006" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">NOT NULL / CHECK Constraint</text>
+
+    <line x1="390" y1="900" x2="390" y2="1070" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <text x="420" y="916" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Crow's Foot Cardinality Markers:</text>
+    <text x="420" y="946" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">||  Mandatory One (Exactly 1)</text>
+    <text x="420" y="974" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">o|  Optional One (0 or 1)</text>
+    <text x="420" y="1002" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">o&lt;  Zero or Many (0..N)</text>
+    <text x="420" y="1030" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">--  Dashed line: Trigger audit (MEMBER → MEMBER_AUDIT)</text>
+
+    <line x1="760" y1="900" x2="760" y2="1070" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <text x="790" y="916" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Database Objects Summary (Weeks 1–15):</text>
+    <text x="790" y="946" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• 15 Tables (14 Core + 1 Audit)</text>
+    <text x="790" y="974" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• 14 Sequences + BI Key Triggers</text>
+    <text x="790" y="1002" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• 2 PL/SQL Packages (PKG_CIRCULATION, PKG_REPORTS)</text>
+    <text x="790" y="1030" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• 3 Views + 10 Indexes (incl. Active Loan Unique Index)</text>
+    </g>
+</svg>

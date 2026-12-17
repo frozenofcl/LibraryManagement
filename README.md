@@ -1,38 +1,116 @@
-# Online Library Management System — Weekly SQL Work
+# Online Library Management System — Oracle SQL & PL/SQL
 
-An organized weekly MySQL implementation of an Online Library Management System, covering schema design (ERD), DDL, DML, TCL, aggregate functions, and relational joins.
+A complete, normalized (**3NF**) **Oracle SQL & PL/SQL** implementation of an **Online Library Management System**, structured progressively across **15 weekly modules**—from Software Requirement Specification (SRS) and Entity-Relationship modeling through DDL, DML, analytical queries, RBAC security, PL/SQL programming, compound triggers, packages, views, and integration testing.
 
-## Entity Relationship Diagram (ERD)
+> **Target Platform:** Oracle Database 21c Express Edition (`XEPDB1`) • Oracle SQL\*Plus / SQLcl / SQL Developer (compatible with Oracle 11g–21c)
 
-![Library Management ERD](library_management_erd.png)
+---
 
-## Weekly Syllabus & Progress
+## Entity-Relationship Diagram (ERD)
 
-| Week | Topic |
-|---|---|
-| Week 1 | Database and table creation (DDL) |
-| Week 2 | Insert sample data |
-| Week 3 | UPDATE, DELETE and transaction control |
-| Week 4 | Basic SQL queries and data retrieval |
-| Week 5 | Aggregate functions and date-based queries |
-| Week 6 | SQL operators, joins and set operations |
+![Online Library Management System ER Diagram](diagrams/er_diagram.png)
 
-## How to run
+<details>
+<summary><strong>View 3NF Relational Schema Diagram (Crow's Foot Notation &amp; Oracle Data Types)</strong></summary>
 
-1. Open MySQL Workbench.
-2. Run Week 1 first to create the database and tables.
-3. Run Week 2 to insert sample records.
-4. Run Weeks 3–6 for the corresponding exercises.
+![Online Library Management System 3NF Relational Schema](diagrams/relational_schema.png)
 
-Weeks 3–6 depend on the database and sample data created in Weeks 1 and 2.
+</details>
 
-## Scope
+- **Vector & Source Formats:** [`diagrams/er_diagram.svg`](diagrams/er_diagram.svg) • [`diagrams/relational_schema.svg`](diagrams/relational_schema.svg) • [`diagrams/erd.mmd`](diagrams/erd.mmd)
 
-Only Weeks 1–6 are included because these are the weeks completed so far. Subqueries and later topics are intentionally excluded for now.
+---
 
-**Database:** `LibraryManagement_db`  
-**SQL dialect:** MySQL / MySQL Workbench
+## Architecture Highlights
 
+- **15 Relational Tables (14 Core + 1 Audit):**
+  - *Catalog & Physical Inventory:* `CATEGORY`, `PUBLISHER`, `AUTHOR`, `BOOK`, `BOOK_AUTHOR` (M:N), `BOOK_COPY` (accession-level tracking)
+  - *Members & RBAC Security:* `MEMBER`, `APP_ROLE`, `USER_ACCOUNT` (`0..1` portal link), `MEMBER_AUDIT`
+  - *Circulation & Configurable Policy:* `LIBRARY_POLICY`, `BOOK_ISSUE`, `BOOK_RETURN`
+  - *Fines & Payment Ledger:* `FINE`, `FINE_PAYMENT` (supports partial payments, waivers & full reconciliation)
+- **Database Automation Layer (`Week 14`):**
+  - **14 Sequences** + **13 `BEFORE INSERT` key-generation triggers**
+  - **Compound Trigger (`TRG_PAYMENT_VALIDATE`)** preventing overpayments without `ORA-04091` mutating-table errors
+  - **Audit & Price Triggers:** `TRG_MEMBER_AUDIT` and `TRG_BOOK_PRICE_CHECK`
+  - **PL/SQL Packages:** `PKG_CIRCULATION` (`ISSUE_BOOK`, `RENEW_BOOK`, `RETURN_BOOK`, `PAY_FINE`) & `PKG_REPORTS`
+  - **3 External Reporting Views:** `VW_AVAILABLE_BOOKS`, `VW_CURRENT_ISSUES`, `VW_FINE_BALANCE`
+  - **10 Indexes:** 9 search/FK B-tree indexes + `UQ_ACTIVE_COPY_ISSUE` (function-based unique index preventing concurrent double-loans on any copy)
+
+---
+
+## Repository Structure
+
+```text
+LibraryManagement/
+├── README.md                                          # Project overview, diagrams & 15-week execution guide
+├── diagrams/                                          # Clean vector (SVG), high-res PNG & Mermaid diagrams
+│   ├── er_diagram.png
+│   ├── er_diagram.svg
+│   ├── relational_schema.png
+│   ├── relational_schema.svg
+│   └── erd.mmd
+├── sql/                                               # Complete runnable Oracle SQL & PL/SQL scripts (Weeks 01–15)
+│   ├── run_all.sql                                    # Master SQL*Plus / SQLcl runner
+│   ├── week_01_requirement_analysis.sql
+│   ├── ...
+│   └── week_15_integration_testing_and_reports.sql
+└── docs/                                              # Weekly study guides + complete formal project report
+    ├── COMPLETE_PROJECT_DOCUMENTATION.md              # Full project report (SRS, 3-Schema, Data Dictionary, 3NF, Tests)
+    ├── week_01_requirement_analysis.md
+    ├── ...
+    └── week_15_integration_testing_and_deployment.md
+```
+
+---
+
+## Complete 15-Week Curriculum, SQL & Documentation
+
+| Week | Module Title | Oracle SQL Script | Documentation |
+| :---: | :--- | :--- | :--- |
+| **01** | Requirement Analysis & SRS | [`week_01_requirement_analysis.sql`](sql/week_01_requirement_analysis.sql) | [Week 01 Guide](docs/week_01_requirement_analysis.md) |
+| **02** | Entities, Attributes & Three-Schema Architecture | [`week_02_entities_and_attributes.sql`](sql/week_02_entities_and_attributes.sql) | [Week 02 Guide](docs/week_02_entities_and_database_architecture.md) |
+| **03** | ER Model, Cardinality & 3NF Normalization | [`week_03_er_model_and_normalization.sql`](sql/week_03_er_model_and_normalization.sql) | [Week 03 Guide](docs/week_03_er_model_and_normalization.md) |
+| **04** | Oracle `XEPDB1` Setup, Tablespaces & Users | [`week_04_oracle_setup_and_security.sql`](sql/week_04_oracle_setup_and_security.sql) | [Week 04 Guide](docs/week_04_oracle_environment_and_setup.md) |
+| **05** | Core Tables & Integrity Constraints (DDL) | [`week_05_ddl_tables_and_constraints.sql`](sql/week_05_ddl_tables_and_constraints.sql) | [Week 05 Guide](docs/week_05_ddl_tables_and_constraints.md) |
+| **06** | Sample Data Population & DML Transactions | [`week_06_dml_sample_data.sql`](sql/week_06_dml_sample_data.sql) | [Week 06 Guide](docs/week_06_dml_and_sample_data.md) |
+| **07** | Basic SQL Queries, Operators & Functions | [`week_07_basic_queries_and_functions.sql`](sql/week_07_basic_queries_and_functions.sql) | [Week 07 Guide](docs/week_07_basic_queries_and_functions.md) |
+| **08** | Aggregate Functions, `GROUP BY` & Reports | [`week_08_aggregate_queries_and_reports.sql`](sql/week_08_aggregate_queries_and_reports.sql) | [Week 08 Guide](docs/week_08_aggregate_queries_and_reports.md) |
+| **09** | Joins, Set Operators & Role Security (DCL) | [`week_09_joins_set_operations_and_dcl.sql`](sql/week_09_joins_set_operations_and_dcl.sql) | [Week 09 Guide](docs/week_09_joins_set_operations_and_dcl.md) |
+| **10** | PL/SQL Fundamentals & Control Structures | [`week_10_plsql_fundamentals.sql`](sql/week_10_plsql_fundamentals.sql) | [Week 10 Guide](docs/week_10_plsql_fundamentals.md) |
+| **11** | PL/SQL Cursors & Exception Handling | [`week_11_cursors_and_exceptions.sql`](sql/week_11_cursors_and_exceptions.sql) | [Week 11 Guide](docs/week_11_cursors_and_exceptions.md) |
+| **12** | ACID Transactions & Circulation Workflows | [`week_12_transactions_and_workflows.sql`](sql/week_12_transactions_and_workflows.sql) | [Week 12 Guide](docs/week_12_transactions_and_workflows.md) |
+| **13** | Stored Procedures, Functions & Collections | [`week_13_procedures_and_functions.sql`](sql/week_13_procedures_and_functions.sql) | [Week 13 Guide](docs/week_13_procedures_and_functions.md) |
+| **14** | Sequences, Triggers, Packages, Views & Indexes | [`week_14_sequences_triggers_and_packages.sql`](sql/week_14_sequences_triggers_and_packages.sql) | [Week 14 Guide](docs/week_14_packages_triggers_and_views.md) |
+| **15** | System Integration, Testing & Final Reports | [`week_15_integration_testing_and_reports.sql`](sql/week_15_integration_testing_and_reports.sql) | [Week 15 Guide](docs/week_15_integration_testing_and_deployment.md) |
+
+> **Full Formal Report:** Read [`docs/COMPLETE_PROJECT_DOCUMENTATION.md`](docs/COMPLETE_PROJECT_DOCUMENTATION.md) for the complete consolidated project specification, data dictionary, 3NF proof, and test matrix.
+
+---
+
+## How to Run (Oracle SQL\*Plus / SQLcl)
+
+### 1. First-Time Schema Provisioning (DBA)
+Run the commented DBA setup section in [`sql/week_04_oracle_setup_and_security.sql`](sql/week_04_oracle_setup_and_security.sql) inside `XEPDB1` (adjusting datafile path and passwords) to create tablespace `LIBRARY_TS` and the `LIB_ADMIN` schema owner.
+
+### 2. Run the Entire 15-Week Implementation at Once
+From inside the `sql/` directory:
+
+```bash
+cd sql
+sqlplus LIB_ADMIN/<password>@localhost:1521/XEPDB1 @run_all.sql
+```
+
+### 3. Or Run Week-by-Week Interactively
+Execute scripts sequentially in SQL\*Plus, SQLcl, or Oracle SQL Developer:
+
+```sql
+@week_05_ddl_tables_and_constraints.sql
+@week_06_dml_sample_data.sql
+@week_07_basic_queries_and_functions.sql
+-- ...continue through @week_15_integration_testing_and_reports.sql
+```
+
+> **Note:** Weeks `07`–`15` depend on the schema and sample dataset created in Weeks `05` and `06`. Week `15` depends on all objects compiled in Weeks `13` and `14`.
 
 <hr>
 

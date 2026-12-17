@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2360" height="1480" viewBox="0 0 2360 1480">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="2360" height="1480" fill="#FFFFFF"/>
+  <rect width="2360" height="1480" fill="url(#grid)"/>
+
+  <!-- Title Banner -->
+  <rect x="40" y="20" width="2280" height="56" rx="10" fill="#0F172A"/>
+  <text x="1180.0" y="47" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="0.8">
+    ONLINE LIBRARY MANAGEMENT SYSTEM — ENTITY RELATIONSHIP DIAGRAM (ERD)
+  </text>
+  <text x="1180.0" y="66" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">
+    Oracle SQL &amp; PL/SQL Architecture • 14 Normalized Core Entities (3NF) • Chen-Hybrid Notation
+  </text>
+
+  <!-- Connector Lines -->
+  <g id="connectors">
+    <polyline points="320,185 470,185" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="320,470 395,470 395,310 470,310" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="750,185 900,185" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1020,410 1020,228" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="610,372 610,520" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="750,610 1300,610" fill="none" stroke="#B45309" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1395,389 1395,520" fill="none" stroke="#B45309" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1570,210 1740,210" fill="none" stroke="#047857" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2110,210 2020,210" fill="none" stroke="#047857" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1780,316 1780,415 1515,415 1515,520" fill="none" stroke="#047857" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1880,316 1880,520" fill="none" stroke="#047857" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1985,316 1985,390 2045,390 2045,1005 2010,1005" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1570,610 1740,610" fill="none" stroke="#B45309" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1435,748 1435,910" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1570,1005 1740,1005" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2200,760 2200,792 1535,792 1535,748" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,5"/>
+  </g>
+
+  <!-- Entities & Relationship Diamonds -->
+  <g id="nodes">
+    <rect x="63" y="124" width="260" height="118" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="60" y="120" width="260" height="118" rx="8" ry="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 60 128 Q 60 120 68 120 L 312 120 Q 320 120 320 128 L 320 156 L 60 156 Z" fill="#1D4ED8"/>
+<text x="190.0" y="143" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">CATEGORY</text>
+<rect x="70" y="168" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="83.0" y="178.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="104" y="179" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">CATEGORY_ID</text>
+<rect x="70" y="190" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="83.0" y="200.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="104" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">CATEGORY_NAME</text>
+<text x="104" y="223" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">DESCRIPTION</text>
+<rect x="473" y="104" width="280" height="272" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="470" y="100" width="280" height="272" rx="8" ry="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 470 108 Q 470 100 478 100 L 742 100 Q 750 100 750 108 L 750 136 L 470 136 Z" fill="#1D4ED8"/>
+<text x="610.0" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">BOOK</text>
+<rect x="480" y="148" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="493.0" y="158.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="514" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">BOOK_ID</text>
+<rect x="480" y="170" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="493.0" y="180.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="514" y="181" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ISBN</text>
+<text x="514" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">TITLE</text>
+<text x="514" y="225" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">EDITION</text>
+<text x="514" y="247" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PUBLICATION_YEAR</text>
+<text x="514" y="269" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">LANGUAGE</text>
+<text x="514" y="291" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PRICE</text>
+<rect x="480" y="302" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="493.0" y="312.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="514" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">CATEGORY_ID</text>
+<rect x="480" y="324" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="493.0" y="334.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="514" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PUBLISHER_ID</text>
+<text x="514" y="357" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">DESCRIPTION</text>
+<rect x="903" y="124" width="240" height="108" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="896" y="116" width="248" height="116" rx="10" ry="10" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+<rect x="900" y="120" width="240" height="108" rx="8" ry="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 900 128 Q 900 120 908 120 L 1132 120 Q 1140 120 1140 128 L 1140 168 L 900 168 Z" fill="#1D4ED8"/>
+<text x="1020.0" y="141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">BOOK_AUTHOR</text>
+<text x="1020.0" y="158" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#E2E8F0">Associative Entity (M:N)</text>
+<rect x="910" y="180" width="42" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="931.0" y="190.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK,FK</text>
+<text x="960" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">BOOK_ID</text>
+<rect x="910" y="202" width="42" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="931.0" y="212.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK,FK</text>
+<text x="960" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">AUTHOR_ID</text>
+<rect x="903" y="414" width="240" height="162" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="900" y="410" width="240" height="162" rx="8" ry="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 900 418 Q 900 410 908 410 L 1132 410 Q 1140 410 1140 418 L 1140 446 L 900 446 Z" fill="#1D4ED8"/>
+<text x="1020.0" y="433" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">AUTHOR</text>
+<rect x="910" y="458" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="923.0" y="468.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="944" y="469" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">AUTHOR_ID</text>
+<text x="944" y="491" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">AUTHOR_NAME</text>
+<rect x="910" y="502" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="923.0" y="512.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="944" y="513" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">EMAIL</text>
+<text x="944" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">COUNTRY</text>
+<text x="944" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">BIOGRAPHY</text>
+<rect x="63" y="414" width="260" height="162" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="60" y="410" width="260" height="162" rx="8" ry="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 60 418 Q 60 410 68 410 L 312 410 Q 320 410 320 418 L 320 446 L 60 446 Z" fill="#1D4ED8"/>
+<text x="190.0" y="433" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">PUBLISHER</text>
+<rect x="70" y="458" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="83.0" y="468.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="104" y="469" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">PUBLISHER_ID</text>
+<rect x="70" y="480" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="83.0" y="490.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="104" y="491" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PUBLISHER_NAME</text>
+<rect x="70" y="502" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="83.0" y="512.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="104" y="513" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">EMAIL</text>
+<text x="104" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PHONE</text>
+<text x="104" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ADDRESS</text>
+<rect x="473" y="524" width="280" height="184" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="470" y="520" width="280" height="184" rx="8" ry="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+<path d="M 470 528 Q 470 520 478 520 L 742 520 Q 750 520 750 528 L 750 556 L 470 556 Z" fill="#1D4ED8"/>
+<text x="610.0" y="543" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">BOOK_COPY</text>
+<rect x="480" y="568" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="493.0" y="578.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="514" y="579" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">COPY_ID</text>
+<rect x="480" y="590" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="493.0" y="600.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="514" y="601" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">BOOK_ID</text>
+<rect x="480" y="612" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="493.0" y="622.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="514" y="623" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ACCESSION_NO</text>
+<text x="514" y="645" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">LOCATION_CODE</text>
+<text x="514" y="667" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">COPY_STATUS</text>
+<text x="514" y="689" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ACQUIRED_DATE</text>
+<rect x="1303" y="99" width="270" height="294" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="1300" y="95" width="270" height="294" rx="8" ry="8" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<path d="M 1300 103 Q 1300 95 1308 95 L 1562 95 Q 1570 95 1570 103 L 1570 131 L 1300 131 Z" fill="#047857"/>
+<text x="1435.0" y="118" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">MEMBER</text>
+<rect x="1310" y="143" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="1323.0" y="153.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="1344" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">MEMBER_ID</text>
+<rect x="1310" y="165" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="1323.0" y="175.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="1344" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">MEMBER_NO</text>
+<text x="1344" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">FIRST_NAME</text>
+<text x="1344" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">LAST_NAME</text>
+<text x="1344" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">MEMBER_TYPE</text>
+<text x="1344" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">DEPARTMENT</text>
+<rect x="1310" y="275" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="1323.0" y="285.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="1344" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">EMAIL</text>
+<text x="1344" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PHONE</text>
+<text x="1344" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ADDRESS</text>
+<text x="1344" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">JOIN_DATE</text>
+<text x="1344" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">STATUS</text>
+<rect x="1743" y="114" width="280" height="206" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="1740" y="110" width="280" height="206" rx="8" ry="8" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<path d="M 1740 118 Q 1740 110 1748 110 L 2012 110 Q 2020 110 2020 118 L 2020 146 L 1740 146 Z" fill="#047857"/>
+<text x="1880.0" y="133" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">USER_ACCOUNT</text>
+<rect x="1750" y="158" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="1763.0" y="168.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="1784" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">USER_ID</text>
+<rect x="1750" y="180" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="1763.0" y="190.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="1784" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">USERNAME</text>
+<text x="1784" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PASSWORD_HASH</text>
+<rect x="1750" y="224" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1763.0" y="234.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="1784" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ROLE_ID</text>
+<rect x="1750" y="246" width="42" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1771.0" y="256.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">UQ,FK</text>
+<text x="1800" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">MEMBER_ID</text>
+<text x="1784" y="279" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ACCOUNT_STATUS</text>
+<text x="1784" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">CREATED_DATE</text>
+<rect x="2113" y="149" width="210" height="118" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="2110" y="145" width="210" height="118" rx="8" ry="8" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+<path d="M 2110 153 Q 2110 145 2118 145 L 2312 145 Q 2320 145 2320 153 L 2320 181 L 2110 181 Z" fill="#047857"/>
+<text x="2215.0" y="168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">APP_ROLE</text>
+<rect x="2120" y="193" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="2133.0" y="203.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="2154" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">ROLE_ID</text>
+<rect x="2120" y="215" width="26" height="15" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2133.0" y="225.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">UQ</text>
+<text x="2154" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ROLE_NAME</text>
+<text x="2154" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">DESCRIPTION</text>
+<rect x="1303" y="524" width="270" height="228" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="1300" y="520" width="270" height="228" rx="8" ry="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+<path d="M 1300 528 Q 1300 520 1308 520 L 1562 520 Q 1570 520 1570 528 L 1570 556 L 1300 556 Z" fill="#B45309"/>
+<text x="1435.0" y="543" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">BOOK_ISSUE</text>
+<rect x="1310" y="568" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="1323.0" y="578.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="1344" y="579" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">ISSUE_ID</text>
+<rect x="1310" y="590" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1323.0" y="600.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="1344" y="601" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">MEMBER_ID</text>
+<rect x="1310" y="612" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1323.0" y="622.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="1344" y="623" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">COPY_ID</text>
+<text x="1344" y="645" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ISSUE_DATE</text>
+<text x="1344" y="667" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">DUE_DATE</text>
+<rect x="1310" y="678" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1323.0" y="688.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="1344" y="689" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ISSUED_BY</text>
+<text x="1344" y="711" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ISSUE_STATUS</text>
+<text x="1344" y="733" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">RENEWAL_COUNT</text>
+<rect x="1743" y="524" width="270" height="184" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="1740" y="520" width="270" height="184" rx="8" ry="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+<path d="M 1740 528 Q 1740 520 1748 520 L 2002 520 Q 2010 520 2010 528 L 2010 556 L 1740 556 Z" fill="#B45309"/>
+<text x="1875.0" y="543" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">BOOK_RETURN</text>
+<rect x="1750" y="568" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="1763.0" y="578.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="1784" y="579" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">RETURN_ID</text>
+<rect x="1750" y="590" width="42" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1771.0" y="600.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">UQ,FK</text>
+<text x="1800" y="601" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ISSUE_ID</text>
+<text x="1784" y="623" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">RETURN_DATE</text>
+<rect x="1750" y="634" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1763.0" y="644.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="1784" y="645" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">RECEIVED_BY</text>
+<text x="1784" y="667" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">COPY_CONDITION</text>
+<text x="1784" y="689" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">REMARKS</text>
+<rect x="2083" y="524" width="240" height="240" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="2080" y="520" width="240" height="240" rx="8" ry="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+<path d="M 2080 528 Q 2080 520 2088 520 L 2312 520 Q 2320 520 2320 528 L 2320 568 L 2080 568 Z" fill="#B45309"/>
+<text x="2200.0" y="541" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">LIBRARY_POLICY</text>
+<text x="2200.0" y="558" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#E2E8F0">System Rule Configuration</text>
+<rect x="2090" y="580" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="2103.0" y="590.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="2124" y="591" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">POLICY_ID</text>
+<text x="2124" y="613" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">POLICY_NAME</text>
+<text x="2124" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">LOAN_DAYS</text>
+<text x="2124" y="657" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">MAX_ACTIVE_LOANS</text>
+<text x="2124" y="679" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">FINE_PER_DAY</text>
+<text x="2124" y="701" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">MAX_RENEWALS</text>
+<text x="2124" y="723" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">EFFECTIVE_FROM</text>
+<text x="2124" y="745" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ACTIVE_FLAG</text>
+<rect x="1303" y="914" width="270" height="184" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="1300" y="910" width="270" height="184" rx="8" ry="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+<path d="M 1300 918 Q 1300 910 1308 910 L 1562 910 Q 1570 910 1570 918 L 1570 946 L 1300 946 Z" fill="#6D28D9"/>
+<text x="1435.0" y="933" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">FINE</text>
+<rect x="1310" y="958" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="1323.0" y="968.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="1344" y="969" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">FINE_ID</text>
+<rect x="1310" y="980" width="42" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1331.0" y="990.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">UQ,FK</text>
+<text x="1360" y="991" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ISSUE_ID</text>
+<text x="1344" y="1013" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">ASSESSED_DATE</text>
+<text x="1344" y="1035" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">OVERDUE_DAYS</text>
+<text x="1344" y="1057" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">AMOUNT</text>
+<text x="1344" y="1079" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">FINE_STATUS</text>
+<rect x="1743" y="914" width="270" height="206" rx="8" ry="8" fill="#0F172A" opacity="0.08"/>
+<rect x="1740" y="910" width="270" height="206" rx="8" ry="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+<path d="M 1740 918 Q 1740 910 1748 910 L 2002 910 Q 2010 910 2010 918 L 2010 946 L 1740 946 Z" fill="#6D28D9"/>
+<text x="1875.0" y="933" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">FINE_PAYMENT</text>
+<rect x="1750" y="958" width="26" height="15" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+<text x="1763.0" y="968.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#854D0E">PK</text>
+<text x="1784" y="969" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-decoration="underline">PAYMENT_ID</text>
+<rect x="1750" y="980" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1763.0" y="990.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="1784" y="991" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">FINE_ID</text>
+<text x="1784" y="1013" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PAYMENT_DATE</text>
+<text x="1784" y="1035" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">AMOUNT</text>
+<text x="1784" y="1057" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">PAYMENT_MODE</text>
+<text x="1784" y="1079" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">REFERENCE_NO</text>
+<rect x="1750" y="1090" width="26" height="15" rx="3" fill="#E0E7FF" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1763.0" y="1100.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730A3">FK</text>
+<text x="1784" y="1101" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#0F172A">RECEIVED_BY</text>
+<polygon points="395,159 447,185 395,211 343,185" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<polygon points="395,159 447,185 395,211 343,185" fill="#DBEAFE" opacity="0.7" stroke="none"/>
+<text x="395" y="189" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">Classifies</text>
+<polygon points="395,364 447,390 395,416 343,390" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<polygon points="395,364 447,390 395,416 343,390" fill="#DBEAFE" opacity="0.7" stroke="none"/>
+<text x="395" y="394" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">Publishes</text>
+<polygon points="825,159 879,185 825,211 771,185" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<polygon points="825,159 879,185 825,211 771,185" fill="#DBEAFE" opacity="0.7" stroke="none"/>
+<text x="825" y="189" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">Written By</text>
+<polygon points="1020,293 1074,319 1020,345 966,319" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<polygon points="1020,293 1074,319 1020,345 966,319" fill="#DBEAFE" opacity="0.7" stroke="none"/>
+<text x="1020" y="323" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">Authored</text>
+<polygon points="610,420 664,446 610,472 556,446" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<polygon points="610,420 664,446 610,472 556,446" fill="#DBEAFE" opacity="0.7" stroke="none"/>
+<text x="610" y="450" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">Has Copy</text>
+<polygon points="1025,582 1083,610 1025,638 967,610" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<polygon points="1025,582 1083,610 1025,638 967,610" fill="#FEF3C7" opacity="0.7" stroke="none"/>
+<text x="1025" y="614" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F">Issued In</text>
+<polygon points="1395,428 1447,454 1395,480 1343,454" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<polygon points="1395,428 1447,454 1395,480 1343,454" fill="#FEF3C7" opacity="0.7" stroke="none"/>
+<text x="1395" y="458" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F">Borrows</text>
+<polygon points="1655,182 1713,210 1655,238 1597,210" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<polygon points="1655,182 1713,210 1655,238 1597,210" fill="#D1FAE5" opacity="0.7" stroke="none"/>
+<text x="1655" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#064E3B">Has</text>
+<text x="1655" y="221" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#064E3B">Account</text>
+<polygon points="2065,184 2107,210 2065,236 2023,210" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<polygon points="2065,184 2107,210 2065,236 2023,210" fill="#D1FAE5" opacity="0.7" stroke="none"/>
+<text x="2065" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#064E3B">Role</text>
+<text x="2065" y="221" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#064E3B">Of</text>
+<polygon points="1645,389 1701,415 1645,441 1589,415" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<polygon points="1645,389 1701,415 1645,441 1589,415" fill="#D1FAE5" opacity="0.7" stroke="none"/>
+<text x="1645" y="419" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#064E3B">Issued By</text>
+<polygon points="1880,392 1940,418 1880,444 1820,418" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+<polygon points="1880,392 1940,418 1880,444 1820,418" fill="#D1FAE5" opacity="0.7" stroke="none"/>
+<text x="1880" y="422" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#064E3B">Received By</text>
+<polygon points="2045,847 2101,875 2045,903 1989,875" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<polygon points="2045,847 2101,875 2045,903 1989,875" fill="#EDE9FE" opacity="0.7" stroke="none"/>
+<text x="2045" y="873" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#4C1D95">Collected</text>
+<text x="2045" y="886" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#4C1D95">By</text>
+<polygon points="1655,582 1713,610 1655,638 1597,610" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+<polygon points="1655,582 1713,610 1655,638 1597,610" fill="#FEF3C7" opacity="0.7" stroke="none"/>
+<text x="1655" y="608" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#78350F">Returned</text>
+<text x="1655" y="621" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#78350F">Via</text>
+<polygon points="1435,803 1485,829 1435,855 1385,829" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<polygon points="1435,803 1485,829 1435,855 1385,829" fill="#EDE9FE" opacity="0.7" stroke="none"/>
+<text x="1435" y="833" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4C1D95">Incurs</text>
+<polygon points="1655,977 1711,1005 1655,1033 1599,1005" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+<polygon points="1655,977 1711,1005 1655,1033 1599,1005" fill="#EDE9FE" opacity="0.7" stroke="none"/>
+<text x="1655" y="1003" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#4C1D95">Settled</text>
+<text x="1655" y="1016" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#4C1D95">By</text>
+  </g>
+
+  <!-- Cardinality Badges -->
+  <g id="badges">
+    <rect x="326.0" y="175" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="337" y="188.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="441.0" y="175" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="452" y="188.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="331.0" y="460" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="342" y="473.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="441.0" y="300" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="452" y="313.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="757.0" y="175" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="768" y="188.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="871.0" y="175" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="882" y="188.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="1009.0" y="382" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1020" y="395.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="1009.0" y="238" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1020" y="251.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="599.0" y="380" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="610" y="393.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="599.0" y="490" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="610" y="503.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="761.0" y="600" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="772" y="613.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="1267.0" y="600" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1278" y="613.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="1384.0" y="398" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1395" y="411.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="1384.0" y="490" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1395" y="503.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="1574.0" y="200" width="38" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1593" y="213.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">0..1</text>
+<rect x="1697.0" y="200" width="38" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1716" y="213.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">0..1</text>
+<rect x="2086.0" y="234" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="2097" y="247.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="2023.0" y="234" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="2034" y="247.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="1769.0" y="328" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1780" y="341.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="1504.0" y="490" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1515" y="503.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="1869.0" y="328" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1880" y="341.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="1869.0" y="490" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1880" y="503.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="1974.0" y="328" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1985" y="341.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="2017.0" y="995" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="2028" y="1008.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="1577.0" y="600" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1588" y="613.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="1697.0" y="600" width="38" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1716" y="613.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">0..1</text>
+<rect x="1424.0" y="758" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1435" y="771.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="1416.0" y="880" width="38" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1435" y="893.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">0..1</text>
+<rect x="1577.0" y="995" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1588" y="1008.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">1</text>
+<rect x="1709.0" y="995" width="22" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1720" y="1008.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">N</text>
+<rect x="1769.0" y="782" width="192" height="19" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="1865" y="795.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Governs Loan &amp; Fine Policy</text>
+  </g>
+
+  <!-- Footer Panels -->
+  <g id="footer">
+    
+    <rect x="60" y="850" width="460" height="310" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <rect x="60" y="850" width="460" height="36" rx="10" fill="#0F172A"/>
+    <rect x="60" y="874" width="460" height="12" fill="#0F172A"/>
+    <text x="290" y="874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">DIAGRAM LEGEND &amp; NOTATION</text>
+
+    <rect x="85" y="906" width="78" height="30" rx="5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="124" y="925" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E3A8A">ENTITY</text>
+    <text x="180" y="925" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Strong Entity (14 Core Tables)</text>
+
+    <rect x="85" y="948" width="78" height="30" rx="5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="81" y="944" width="86" height="38" rx="7" fill="none" stroke="#3B82F6" stroke-width="1.3"/>
+    <text x="124" y="967" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1E3A8A">JUNCTION</text>
+    <text x="180" y="967" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Associative / Bridge Entity (M:N)</text>
+
+    <polygon points="124,992 164,1010 124,1028 84,1010" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+    <text x="124" y="1014" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#78350F">REL</text>
+    <text x="180" y="1014" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Relationship &amp; Cardinality Ratio</text>
+
+    <line x1="84" y1="1050" x2="500" y2="1050" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="85" y="1074" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#854D0E">PK</text>
+    <text x="125" y="1074" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Primary Key (Underlined)</text>
+    <text x="305" y="1074" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+    <text x="345" y="1074" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">One Instance</text>
+
+    <text x="85" y="1100" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#3730A3">FK</text>
+    <text x="125" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Foreign Key Reference</text>
+    <text x="305" y="1100" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">N</text>
+    <text x="345" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Zero or Many</text>
+
+    <text x="85" y="1126" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#475569">UQ</text>
+    <text x="125" y="1126" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Unique Constraint</text>
+    <text x="300" y="1126" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">0..1</text>
+    <text x="345" y="1126" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Optional (Zero or One)</text>
+    
+    
+    <rect x="545" y="850" width="710" height="310" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <rect x="545" y="850" width="710" height="36" rx="10" fill="#0F172A"/>
+    <rect x="545" y="874" width="710" height="12" fill="#0F172A"/>
+    <text x="900" y="874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">CARDINALITY &amp; BUSINESS RELATIONSHIP SUMMARY (3NF)</text>
+    <circle cx="566" cy="914" r="3.5" fill="#2563EB"/><text x="578" y="918" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">CATEGORY (1) : BOOK (N) — Classifies titles</text><circle cx="566" cy="946" r="3.5" fill="#2563EB"/><text x="578" y="950" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">PUBLISHER (1) : BOOK (N) — Publishes titles</text><circle cx="566" cy="978" r="3.5" fill="#2563EB"/><text x="578" y="982" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">BOOK (M) : AUTHOR (N) — Resolved via BOOK_AUTHOR</text><circle cx="566" cy="1010" r="3.5" fill="#2563EB"/><text x="578" y="1014" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">BOOK (1) : BOOK_COPY (N) — Physical copy tracking</text><circle cx="566" cy="1042" r="3.5" fill="#2563EB"/><text x="578" y="1046" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">BOOK_COPY (1) : BOOK_ISSUE (N) — Max 1 active loan</text><circle cx="566" cy="1074" r="3.5" fill="#2563EB"/><text x="578" y="1078" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">MEMBER (1) : BOOK_ISSUE (N) — Borrowing history</text><circle cx="566" cy="1106" r="3.5" fill="#2563EB"/><text x="578" y="1110" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">MEMBER (0..1) : USER_ACCOUNT (0..1) — Portal login</text><circle cx="910" cy="914" r="3.5" fill="#B45309"/><text x="922" y="918" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">APP_ROLE (1) : USER_ACCOUNT (N) — RBAC role</text><circle cx="910" cy="946" r="3.5" fill="#B45309"/><text x="922" y="950" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">USER_ACCOUNT (1) : BOOK_ISSUE (N) — Issued by staff</text><circle cx="910" cy="978" r="3.5" fill="#B45309"/><text x="922" y="982" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">USER_ACCOUNT (1) : BOOK_RETURN (N) — Received by staff</text><circle cx="910" cy="1010" r="3.5" fill="#B45309"/><text x="922" y="1014" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">BOOK_ISSUE (1) : BOOK_RETURN (0..1) — Return event</text><circle cx="910" cy="1042" r="3.5" fill="#B45309"/><text x="922" y="1046" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">BOOK_ISSUE (1) : FINE (0..1) — Overdue penalty</text><circle cx="910" cy="1074" r="3.5" fill="#B45309"/><text x="922" y="1078" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">FINE (1) : FINE_PAYMENT (N) — Partial/full payments</text><circle cx="910" cy="1106" r="3.5" fill="#B45309"/><text x="922" y="1110" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">LIBRARY_POLICY — Configurable loan &amp; fine rules</text>
+    
+    
+    <rect x="60" y="1190" width="1195" height="235" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <rect x="60" y="1190" width="1195" height="34" rx="10" fill="#1E293B"/>
+    <rect x="60" y="1212" width="1195" height="12" fill="#1E293B"/>
+    <text x="657" y="1212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">DOMAIN MODULES &amp; NORMALIZATION HIGHLIGHTS (1NF → 2NF → 3NF)</text>
+
+    <rect x="85" y="1244" width="16" height="16" rx="3" fill="#1D4ED8"/>
+    <text x="110" y="1257" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">Catalog &amp; Physical Inventory:</text>
+    <text x="295" y="1257" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">CATEGORY, PUBLISHER, AUTHOR, BOOK, BOOK_AUTHOR, BOOK_COPY</text>
+
+    <rect x="85" y="1276" width="16" height="16" rx="3" fill="#047857"/>
+    <text x="110" y="1289" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#064E3B">Members &amp; Role-Based Access:</text>
+    <text x="305" y="1289" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">MEMBER, USER_ACCOUNT, APP_ROLE (+ Week 14 MEMBER_AUDIT trigger table)</text>
+
+    <rect x="85" y="1308" width="16" height="16" rx="3" fill="#B45309"/>
+    <text x="110" y="1321" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#78350F">Circulation &amp; Library Policy:</text>
+    <text x="295" y="1321" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">BOOK_ISSUE, BOOK_RETURN, LIBRARY_POLICY (tracks copy-level loans &amp; condition)</text>
+
+    <rect x="85" y="1340" width="16" height="16" rx="3" fill="#6D28D9"/>
+    <text x="110" y="1353" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Fines &amp; Payment Ledger:</text>
+    <text x="275" y="1353" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">FINE, FINE_PAYMENT (supports partial payments, waivers &amp; balance reconciliation)</text>
+
+    <text x="85" y="1392" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#475569">
+      <tspan font-weight="700" fill="#0F172A">3NF Design Note:</tspan> Multi-valued authors are normalized via BOOK_AUTHOR (1NF/2NF); physical copies live in BOOK_COPY so each accession copy has independent status;
+    </text>
+    <text x="85" y="1410" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#475569">
+      atomic member names (FIRST_NAME, LAST_NAME) satisfy 1NF; category, publisher, role, and policy attributes eliminate transitive dependencies (3NF).
+    </text>
+    
+    
+    <rect x="1300" y="1235" width="1020" height="190" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+    <rect x="1300" y="1235" width="1020" height="34" rx="10" fill="#334155"/>
+    <rect x="1300" y="1257" width="1020" height="12" fill="#334155"/>
+    <text x="1810" y="1257" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">ORACLE SQL &amp; PL/SQL IMPLEMENTATION OVERVIEW</text>
+    <text x="1328" y="1294" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• <tspan font-weight="700">Target RDBMS:</tspan> Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus compatible</text>
+    <text x="1328" y="1322" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• <tspan font-weight="700">Referential Integrity:</tspan> Explicit PK, FK, UQ, and CHECK constraints enforced across all 14 core entities</text>
+    <text x="1328" y="1350" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• <tspan font-weight="700">Automation Layer:</tspan> 14 Sequences + BI Triggers, Compound Payment Guard, PKG_CIRCULATION, and PKG_REPORTS</text>
+    <text x="1328" y="1378" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• <tspan font-weight="700">Audit &amp; Reporting Views:</tspan> MEMBER_AUDIT (Week 14), VW_AVAILABLE_BOOKS, VW_CURRENT_ISSUES, and VW_FINE_BALANCE</text>
+    <text x="1328" y="1406" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• <tspan font-weight="700">Active-Loan Constraint:</tspan> Function-based unique index UQ_ACTIVE_COPY_ISSUE prevents double-issuing any physical copy</text>
+    
+  </g>
+</svg>
