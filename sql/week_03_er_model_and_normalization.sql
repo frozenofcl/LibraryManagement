@@ -11,6 +11,7 @@
 -- =============================================================================
 
 SET SERVEROUTPUT ON;
+SET DEFINE OFF;
 SET LINESIZE 180;
 SET PAGESIZE 100;
 

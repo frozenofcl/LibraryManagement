@@ -149,6 +149,8 @@ WHERE BOOK_ID = 1;
 -- ---------------------------------------------------------------------------
 -- 6. SQL*PLUS SUBSTITUTION VARIABLES (Interactive Demonstration)
 -- ---------------------------------------------------------------------------
--- Uncomment in SQL*Plus to test runtime substitution prompts:
+-- Uncomment in SQL*Plus / SQL Developer to test runtime substitution prompts:
+-- SET DEFINE ON;
 -- ACCEPT P_CAT_ID NUMBER PROMPT 'Enter Category ID (1-5): '
 -- SELECT BOOK_ID, TITLE, PRICE FROM BOOK WHERE CATEGORY_ID = &P_CAT_ID;
+-- SET DEFINE OFF;

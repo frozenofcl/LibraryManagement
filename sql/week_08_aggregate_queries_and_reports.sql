@@ -10,6 +10,7 @@
 -- =============================================================================
 
 SET PAGESIZE 100;
+SET DEFINE OFF;
 SET LINESIZE 180;
 SET FEEDBACK ON;
 

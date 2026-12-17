@@ -10,6 +10,7 @@
 -- management (GRANT/REVOKE); and Oracle data dictionary inspection.
 -- =============================================================================
 
+SET DEFINE OFF;
 SET PAGESIZE 100;
 SET LINESIZE 180;
 SET FEEDBACK ON;
@@ -81,9 +82,11 @@ JOIN BOOK B2
 ORDER BY B1.CATEGORY_ID, B1.BOOK_ID;
 
 -- 1.7 NATURAL JOIN (demonstration only — explicit ON clauses preferred in production)
-SELECT CATEGORY_ID, CATEGORY_NAME, TITLE
-FROM CATEGORY NATURAL JOIN BOOK
-ORDER BY CATEGORY_ID, TITLE;
+-- Note: BOOK and BOOK_AUTHOR share only BOOK_ID; whereas CATEGORY and BOOK
+--       both contain DESCRIPTION, which would silently produce an unintended join.
+SELECT BOOK_ID, TITLE, AUTHOR_ID
+FROM BOOK NATURAL JOIN BOOK_AUTHOR
+ORDER BY BOOK_ID, AUTHOR_ID;
 
 -- 1.8 CROSS JOIN: Cartesian product of categories and roles
 SELECT C.CATEGORY_NAME, R.ROLE_NAME

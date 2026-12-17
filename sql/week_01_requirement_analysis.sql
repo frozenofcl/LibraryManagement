@@ -11,13 +11,14 @@
 -- =============================================================================
 
 SET SERVEROUTPUT ON;
+SET DEFINE OFF;
 SET LINESIZE 180;
 SET PAGESIZE 100;
 SET FEEDBACK ON;
 
 -- 1. Verify Oracle Database Version and Active Session
 SELECT BANNER AS ORACLE_VERSION
-FROM V$VERSION
+FROM PRODUCT_COMPONENT_VERSION
 WHERE ROWNUM = 1;
 
 SELECT USER AS CURRENT_USER,

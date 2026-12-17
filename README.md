@@ -100,8 +100,8 @@ cd sql
 sqlplus LIB_ADMIN/<password>@localhost:1521/XEPDB1 @run_all.sql
 ```
 
-### 3. Or Run Week-by-Week Interactively
-Execute scripts sequentially in SQL\*Plus, SQLcl, or Oracle SQL Developer:
+### 3. Or Run Week-by-Week in Oracle SQL Developer / SQL\*Plus
+Open each `.sql` file inside `sql/` in order (`week_01` through `week_15`) and press **F5 (Run Script)** in Oracle SQL Developer (or run `@week_XX_*.sql` in SQL\*Plus / SQLcl):
 
 ```sql
 @week_05_ddl_tables_and_constraints.sql
@@ -109,6 +109,8 @@ Execute scripts sequentially in SQL\*Plus, SQLcl, or Oracle SQL Developer:
 @week_07_basic_queries_and_functions.sql
 -- ...continue through @week_15_integration_testing_and_reports.sql
 ```
+
+> **SQL Developer Tip:** Always use **Run Script (`F5`)** rather than *Run Statement (`Ctrl+Enter`)* when running a full weekly `.sql` file so `SET SERVEROUTPUT ON`, `SET DEFINE OFF`, PL/SQL `/` terminators, and multi-statement blocks execute cleanly from top to bottom.
 
 > **Note:** Weeks `07`–`15` depend on the schema and sample dataset created in Weeks `05` and `06`. Week `15` depends on all objects compiled in Weeks `13` and `14`.
 

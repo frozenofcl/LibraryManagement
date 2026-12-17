@@ -21,7 +21,7 @@ SHOW CON_NAME;
 
 -- 1.1 Create dedicated tablespace (verify your oradata directory first!)
 CREATE TABLESPACE LIBRARY_TS
-    DATAFILE 'C:\app\Frozen\oradata\XE\XEPDB1\library_ts01.dbf'
+    DATAFILE 'C:\app\Frozen\product\21c\oradata\XE\XEPDB1\library_ts01.dbf'
     SIZE 50M
     AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
 
@@ -59,6 +59,7 @@ ORDER BY TABLESPACE_NAME;
 -- SECTION 2: SCHEMA OWNER SESSION VERIFICATION (Safe to run anytime)
 -- ---------------------------------------------------------------------------
 SET SERVEROUTPUT ON;
+SET DEFINE OFF;
 SET FEEDBACK ON;
 SET VERIFY OFF;
 SET PAGESIZE 100;

@@ -23,7 +23,7 @@
 | **`RIGHT OUTER JOIN`** | All rows from right table + matching left rows | All `USER_ACCOUNT`s including system `admin_demo` (`MEMBER_ID IS NULL`) |
 | **`FULL OUTER JOIN`** | All rows from both tables | Full audit of `MEMBER` vs `USER_ACCOUNT` coverage |
 | **`SELF JOIN`** | Table joined to itself | Pairs of different `BOOK` titles sharing the same `CATEGORY_ID` |
-| **`NATURAL JOIN`** | Auto-joins same-named columns *(use cautiously)* | `CATEGORY NATURAL JOIN BOOK` on `CATEGORY_ID` |
+| **`NATURAL JOIN`** | Auto-joins same-named columns *(use cautiously)* | `BOOK NATURAL JOIN BOOK_AUTHOR` on `BOOK_ID` |
 | **`CROSS JOIN`** | Cartesian product ($M \times N$) | Every `CATEGORY` paired with every `APP_ROLE` |
 
 ---
