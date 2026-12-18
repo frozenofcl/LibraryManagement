@@ -1,23 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 11 : PL/SQL CURSORS and EXCEPTION HANDLING
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Weeks 05 and 06 executed
--- =============================================================================
---
--- Demonstrates implicit cursor attributes, explicit cursors (OPEN/FETCH/CLOSE),
--- cursor FOR loops, parameterized cursors, SYS_REFCURSOR, SELECT FOR UPDATE
--- with WHERE CURRENT OF, predefined exceptions, and user-defined exceptions.
--- =============================================================================
+-- Week 11: Cursors and exception handling
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05 and 06
 
-SET SERVEROUTPUT ON;
-SET DEFINE OFF;
-SET LINESIZE 180;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. IMPLICIT CURSOR ATTRIBUTES (SQL%FOUND, SQL%NOTFOUND, SQL%ROWCOUNT)
--- ---------------------------------------------------------------------------
+-- 1. Implicit cursor attributes (SQL%FOUND, SQL%NOTFOUND, SQL%ROWCOUNT)
 BEGIN
     UPDATE BOOK_COPY
     SET LOCATION_CODE = 'RACK-A1'
@@ -39,9 +23,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 2. EXPLICIT CURSOR (DECLARE -> OPEN -> FETCH -> CLOSE)
--- ---------------------------------------------------------------------------
+-- 2. Explicit cursor (OPEN / FETCH / CLOSE)
 DECLARE
     CURSOR C_AVAILABLE_COPIES IS
         SELECT CP.ACCESSION_NO, B.TITLE, CP.LOCATION_CODE
@@ -65,9 +47,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 3. CURSOR FOR LOOP and PARAMETERIZED CURSOR
--- ---------------------------------------------------------------------------
+-- 3. Parameterized cursor FOR loop
 DECLARE
     CURSOR C_MEMBER_LOANS(P_MEMBER_ID NUMBER) IS
         SELECT I.ISSUE_ID, B.TITLE, I.ISSUE_DATE, I.DUE_DATE, I.ISSUE_STATUS
@@ -86,9 +66,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 4. CURSOR VARIABLE (SYS_REFCURSOR)
--- ---------------------------------------------------------------------------
+-- 4. SYS_REFCURSOR
 DECLARE
     V_BOOK_CV SYS_REFCURSOR;
     V_BOOK_ID BOOK.BOOK_ID%TYPE;
@@ -110,9 +88,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 5. SELECT ... FOR UPDATE and WHERE CURRENT OF (Safe Rollback Demo)
--- ---------------------------------------------------------------------------
+-- 5. SELECT ... FOR UPDATE and WHERE CURRENT OF (rolled back)
 DECLARE
     CURSOR C_CAT1_BOOKS IS
         SELECT BOOK_ID, TITLE, PRICE
@@ -126,15 +102,13 @@ BEGIN
         WHERE CURRENT OF C_CAT1_BOOKS;
         DBMS_OUTPUT.PUT_LINE('Temporarily repriced: ' || REC.TITLE);
     END LOOP;
-    -- Roll back after loop completes so demo does not alter catalog prices
+-- Roll back after loop ends so catalog prices stay unchanged
     ROLLBACK;
     DBMS_OUTPUT.PUT_LINE('Repricing demo rolled back cleanly.');
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 6. PREDEFINED and USER-DEFINED EXCEPTION HANDLING
--- ---------------------------------------------------------------------------
+-- 6. Predefined and user-defined exceptions
 DECLARE
     V_TITLE BOOK.TITLE%TYPE;
     V_TEST  NUMBER;

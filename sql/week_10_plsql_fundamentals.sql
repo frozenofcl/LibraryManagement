@@ -1,24 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 10 : PL/SQL FUNDAMENTALS, CONTROL STRUCTURES and EMBEDDED SQL
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Weeks 05 and 06 executed
--- =============================================================================
---
--- Demonstrates PL/SQL anonymous block structure, scalar variables, CONSTANTs,
--- %TYPE and %ROWTYPE anchored declarations, SELECT INTO, IF-ELSIF-ELSE,
--- simple and searched CASE, LOOP / WHILE / FOR / REVERSE FOR loops, nested
--- blocks, and embedded DML with SQL%ROWCOUNT.
--- =============================================================================
+-- Week 10: PL/SQL basics and control flow
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05 and 06
 
-SET SERVEROUTPUT ON;
-SET DEFINE OFF;
-SET LINESIZE 180;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. ANONYMOUS BLOCK, VARIABLES, CONSTANTS and %TYPE
--- ---------------------------------------------------------------------------
+-- 1. Anonymous block, constants, and %TYPE
 DECLARE
     C_PROJECT_NAME CONSTANT VARCHAR2(60) := 'ONLINE LIBRARY MANAGEMENT SYSTEM';
     C_FINE_RATE    CONSTANT NUMBER(6,2)  := 5.00;
@@ -35,9 +18,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 2. EMBEDDED SELECT INTO WITH %ROWTYPE
--- ---------------------------------------------------------------------------
+-- 2. SELECT INTO with %ROWTYPE
 DECLARE
     V_BOOK BOOK%ROWTYPE;
 BEGIN
@@ -51,9 +32,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 3. CONDITIONAL STATEMENTS: IF / ELSIF / ELSE
--- ---------------------------------------------------------------------------
+-- 3. IF / ELSIF / ELSE
 DECLARE
     V_MEMBER_NO MEMBER.MEMBER_NO%TYPE;
     V_STATUS    MEMBER.STATUS%TYPE;
@@ -73,9 +52,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 4. SIMPLE CASE and SEARCHED CASE STATEMENTS
--- ---------------------------------------------------------------------------
+-- 4. Simple and searched CASE
 DECLARE
     V_ACCESSION   BOOK_COPY.ACCESSION_NO%TYPE;
     V_COPY_STATUS BOOK_COPY.COPY_STATUS%TYPE;
@@ -104,9 +81,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 5. ITERATIVE CONSTRUCTS: BASIC LOOP, WHILE LOOP, FOR and NESTED LOOPS
--- ---------------------------------------------------------------------------
+-- 5. LOOP, WHILE, and REVERSE FOR loops
 DECLARE
     V_COUNTER NUMBER := 1;
 BEGIN
@@ -131,9 +106,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 6. NESTED BLOCKS and EMBEDDED DML WITH SQL%ROWCOUNT
--- ---------------------------------------------------------------------------
+-- 6. Nested blocks and SQL%ROWCOUNT
 DECLARE
     V_TOTAL_TITLES NUMBER;
 BEGIN

@@ -1,23 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 09 : RELATIONAL JOINS, SET OPERATORS and DATABASE SECURITY (DCL)
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Weeks 05 and 06 executed
--- =============================================================================
---
--- Covers INNER, LEFT/RIGHT/FULL OUTER, SELF, NATURAL, and CROSS joins;
--- set operators UNION, UNION ALL, INTERSECT, MINUS; Oracle role/privilege
--- management (GRANT/REVOKE); and Oracle data dictionary inspection.
--- =============================================================================
+-- Week 09: Joins, set operators, and roles (DCL)
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05 and 06
 
-SET DEFINE OFF;
-SET PAGESIZE 100;
-SET LINESIZE 180;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. RELATIONAL JOINS
--- ---------------------------------------------------------------------------
+-- 1. Joins
 -- 1.1 INNER JOIN: Book catalog with category and publisher
 SELECT B.BOOK_ID,
        B.TITLE,
@@ -81,9 +65,7 @@ JOIN BOOK B2
  AND B1.BOOK_ID < B2.BOOK_ID
 ORDER BY B1.CATEGORY_ID, B1.BOOK_ID;
 
--- 1.7 NATURAL JOIN (demonstration only — explicit ON clauses preferred in production)
--- Note: BOOK and BOOK_AUTHOR share only BOOK_ID; whereas CATEGORY and BOOK
---       both contain DESCRIPTION, which would silently produce an unintended join.
+-- 1.7 NATURAL JOIN (explicit ON is safer when tables share unrelated columns like DESCRIPTION)
 SELECT BOOK_ID, TITLE, AUTHOR_ID
 FROM BOOK NATURAL JOIN BOOK_AUTHOR
 ORDER BY BOOK_ID, AUTHOR_ID;
@@ -93,9 +75,7 @@ SELECT C.CATEGORY_NAME, R.ROLE_NAME
 FROM CATEGORY C CROSS JOIN APP_ROLE R
 ORDER BY C.CATEGORY_NAME, R.ROLE_NAME;
 
--- ---------------------------------------------------------------------------
--- 2. SET OPERATORS (UNION, UNION ALL, INTERSECT, MINUS)
--- ---------------------------------------------------------------------------
+-- 2. Set operators
 -- UNION: Unique member IDs who are either STUDENT or have borrowed a book
 SELECT MEMBER_ID FROM MEMBER WHERE MEMBER_TYPE = 'STUDENT'
 UNION
@@ -123,9 +103,7 @@ MINUS
 SELECT MEMBER_ID
 FROM BOOK_ISSUE;
 
--- ---------------------------------------------------------------------------
--- 3. ROLES, OBJECT PRIVILEGES and DCL (Run as LIB_ADMIN after Week 04 setup)
--- ---------------------------------------------------------------------------
+-- 3. Roles and privileges (run as LIB_ADMIN after Week 04 setup)
 /*
 -- Create application database roles
 CREATE ROLE LIB_READ_ROLE;
@@ -155,9 +133,7 @@ REVOKE UPDATE ON MEMBER FROM LIB_STAFF_ROLE;
 GRANT  UPDATE ON MEMBER TO   LIB_STAFF_ROLE;
 */
 
--- ---------------------------------------------------------------------------
--- 4. DATA DICTIONARY INSPECTION
--- ---------------------------------------------------------------------------
+-- 4. Data dictionary checks
 SELECT TABLE_NAME, TABLESPACE_NAME
 FROM USER_TABLES
 ORDER BY TABLE_NAME;

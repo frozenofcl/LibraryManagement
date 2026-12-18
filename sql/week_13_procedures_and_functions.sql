@@ -1,24 +1,8 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 13 : STORED PROCEDURES, FUNCTIONS, RECORDS and COLLECTIONS
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Weeks 05 and 06 executed
--- =============================================================================
---
--- Develops reusable stored functions and procedures (IN, OUT, IN OUT params),
--- fine and valuation utilities, circulation operations, and PL/SQL RECORD /
--- associative array collection processing.
--- (Note: Week 14 transitions ID generation to sequences and packages.)
--- =============================================================================
+-- Week 13: Stored procedures, functions, records, and collections
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05 and 06
+-- Note: Week 14 moves ID generation to sequences and packages.
 
-SET SERVEROUTPUT ON;
-SET DEFINE OFF;
-SET LINESIZE 180;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. STORED FUNCTIONS
--- ---------------------------------------------------------------------------
+-- 1. Functions
 CREATE OR REPLACE FUNCTION FN_CALCULATE_FINE (
     P_DUE_DATE    IN DATE,
     P_RETURN_DATE IN DATE
@@ -91,9 +75,7 @@ EXCEPTION
 END FN_BOOK_STOCK_VALUE;
 /
 
--- ---------------------------------------------------------------------------
--- 2. STORED PROCEDURES (IN, OUT, IN OUT and CIRCULATION OPERATIONS)
--- ---------------------------------------------------------------------------
+-- 2. Procedures (IN, OUT, IN OUT, circulation)
 CREATE OR REPLACE PROCEDURE PRC_DISPLAY_BOOK (
     P_BOOK_ID IN NUMBER
 )
@@ -345,9 +327,7 @@ BEGIN
 END PRC_RECORD_FINE_PAYMENT;
 /
 
--- ---------------------------------------------------------------------------
--- 3. VERIFY STORED FUNCTIONS, PROCEDURES and COMPOSITE TYPES
--- ---------------------------------------------------------------------------
+-- 3. Test functions, procedures, and collections
 SELECT FN_CALCULATE_FINE(DATE '2026-10-01', DATE '2026-10-06') AS FIVE_DAY_FINE,
        FN_FINE_BALANCE(2) AS FINE_2_BALANCE,
        FN_BOOK_STOCK_VALUE(1) AS BOOK_1_STOCK_VALUE
@@ -365,7 +345,7 @@ BEGIN
 END;
 /
 
--- Composite RECORD + Associative Array Collection demonstration
+-- RECORD + associative array example
 DECLARE
     TYPE T_MEMBER_REC IS RECORD (
         MEMBER_NO   MEMBER.MEMBER_NO%TYPE,

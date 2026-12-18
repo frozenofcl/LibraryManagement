@@ -1,23 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 05 : CORE TABLES, KEYS and INTEGRITY CONSTRAINTS (DDL)
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Week 04 environment and schema owner prepared (LIB_ADMIN)
--- =============================================================================
---
--- Creates all 14 normalized (3NF) core tables in parent-first dependency
--- order with explicit PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, DEFAULT,
--- and CHECK constraints, followed by ALTER TABLE / DROP DDL practice.
--- =============================================================================
+-- Week 05: Core tables and integrity constraints (DDL)
+-- Oracle 21c XE (XEPDB1) | Prereq: Week 04 setup
 
-SET FEEDBACK ON;
-SET DEFINE OFF;
-SET LINESIZE 180;
-SET PAGESIZE 100;
-
--- ---------------------------------------------------------------------------
--- OPTIONAL CLEAN REBUILD (Uncomment only if resetting an existing schema)
--- ---------------------------------------------------------------------------
+-- Optional clean rebuild (uncomment to reset existing schema)
 /*
 DROP TABLE MEMBER_AUDIT CASCADE CONSTRAINTS;
 DROP TABLE FINE_PAYMENT CASCADE CONSTRAINTS;
@@ -36,9 +20,7 @@ DROP TABLE PUBLISHER CASCADE CONSTRAINTS;
 DROP TABLE CATEGORY CASCADE CONSTRAINTS;
 */
 
--- ---------------------------------------------------------------------------
--- 1. MASTER / LOOKUP TABLES (No Foreign Keys)
--- ---------------------------------------------------------------------------
+-- 1. Lookup and master tables
 CREATE TABLE CATEGORY (
     CATEGORY_ID     NUMBER(10)     NOT NULL,
     CATEGORY_NAME   VARCHAR2(100)  NOT NULL,
@@ -113,9 +95,7 @@ CREATE TABLE LIBRARY_POLICY (
     CONSTRAINT CK_POLICY_ACTIVE     CHECK (ACTIVE_FLAG IN ('Y', 'N'))
 );
 
--- ---------------------------------------------------------------------------
--- 2. CATALOG and INVENTORY TABLES
--- ---------------------------------------------------------------------------
+-- 2. Catalog and inventory tables
 CREATE TABLE BOOK (
     BOOK_ID           NUMBER(10)     NOT NULL,
     ISBN              VARCHAR2(20)   NOT NULL,
@@ -156,9 +136,7 @@ CREATE TABLE BOOK_COPY (
     CONSTRAINT CK_COPY_STATUS     CHECK (COPY_STATUS IN ('AVAILABLE', 'ISSUED', 'DAMAGED', 'LOST', 'WITHDRAWN'))
 );
 
--- ---------------------------------------------------------------------------
--- 3. USER ACCOUNTS and SECURITY TABLE
--- ---------------------------------------------------------------------------
+-- 3. User accounts and roles
 CREATE TABLE USER_ACCOUNT (
     USER_ID         NUMBER(10)     NOT NULL,
     USERNAME        VARCHAR2(50)   NOT NULL,
@@ -175,9 +153,7 @@ CREATE TABLE USER_ACCOUNT (
     CONSTRAINT CK_USER_STATUS   CHECK (ACCOUNT_STATUS IN ('ACTIVE', 'DISABLED', 'LOCKED'))
 );
 
--- ---------------------------------------------------------------------------
--- 4. CIRCULATION and FINE LEDGER TABLES
--- ---------------------------------------------------------------------------
+-- 4. Circulation and fine tables
 CREATE TABLE BOOK_ISSUE (
     ISSUE_ID       NUMBER(10)    NOT NULL,
     MEMBER_ID      NUMBER(10)    NOT NULL,
@@ -240,9 +216,7 @@ CREATE TABLE FINE_PAYMENT (
     CONSTRAINT CK_PAYMENT_MODE     CHECK (PAYMENT_MODE IN ('CASH', 'CARD', 'UPI', 'BANK', 'OTHER'))
 );
 
--- ---------------------------------------------------------------------------
--- 5. DDL EVOLUTION PRACTICE (ALTER, RENAME, TRUNCATE, DROP on sandbox table)
--- ---------------------------------------------------------------------------
+-- 5. ALTER / RENAME / TRUNCATE / DROP practice on a temp table
 CREATE TABLE DDL_PRACTICE (
     TEST_ID    NUMBER(6)     PRIMARY KEY,
     TEST_NAME  VARCHAR2(30)  NOT NULL
@@ -254,9 +228,7 @@ RENAME DDL_PRACTICE TO DDL_PRACTICE_RENAMED;
 TRUNCATE TABLE DDL_PRACTICE_RENAMED;
 DROP TABLE DDL_PRACTICE_RENAMED;
 
--- ---------------------------------------------------------------------------
--- 6. VERIFY CREATED TABLES AND CONSTRAINTS
--- ---------------------------------------------------------------------------
+-- 6. Check created tables and constraints
 SELECT TABLE_NAME
 FROM USER_TABLES
 WHERE TABLE_NAME IN (

@@ -1,25 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 15 : SYSTEM INTEGRATION, VALIDATION SUITE and FINAL REPORTS
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 11g+ SQL*Plus
--- Prereq  : Weeks 05 through 14 executed
--- =============================================================================
---
--- End-to-end verification script checking schema integrity, object validity,
--- duplicate keys, active-loan consistency, fine reconciliation, controlled
--- negative tests for triggers/packages, live circulation and audit trigger tests,
--- and final management reports.
--- =============================================================================
+-- Week 15: Integration checks, negative tests, and final reports
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05 through 14
 
-SET SERVEROUTPUT ON;
-SET DEFINE OFF;
-SET LINESIZE 180;
-SET PAGESIZE 100;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. SCHEMA and OBJECT COMPILATION VALIDATION
--- ---------------------------------------------------------------------------
+-- 1. Check invalid objects and disabled constraints
 -- Expected: 0 rows (no invalid objects)
 SELECT OBJECT_NAME, OBJECT_TYPE, STATUS
 FROM USER_OBJECTS
@@ -32,22 +14,20 @@ FROM USER_CONSTRAINTS
 WHERE STATUS <> 'ENABLED'
 ORDER BY TABLE_NAME, CONSTRAINT_NAME;
 
--- ---------------------------------------------------------------------------
--- 2. DATA INTEGRITY and BUSINESS-KEY CONSISTENCY CHECKS
--- ---------------------------------------------------------------------------
--- Check duplicate natural keys (Expected: 0 rows each)
+-- 2. Data and key consistency checks
+-- Check duplicate natural keys (0 rows expected)
 SELECT MEMBER_NO, COUNT(*) FROM MEMBER GROUP BY MEMBER_NO HAVING COUNT(*) > 1;
 SELECT ACCESSION_NO, COUNT(*) FROM BOOK_COPY GROUP BY ACCESSION_NO HAVING COUNT(*) > 1;
 SELECT ISBN, COUNT(*) FROM BOOK GROUP BY ISBN HAVING COUNT(*) > 1;
 
--- Check active issue uniqueness per copy (Expected: 0 rows)
+-- Check duplicate active issues on a copy (0 rows expected)
 SELECT COPY_ID, COUNT(*) AS ACTIVE_COUNT
 FROM BOOK_ISSUE
 WHERE ISSUE_STATUS = 'ISSUED'
 GROUP BY COPY_ID
 HAVING COUNT(*) > 1;
 
--- Check ISSUE vs RETURN status consistency (Expected: 0 rows)
+-- Check ISSUE vs RETURN consistency (0 rows expected)
 SELECT I.ISSUE_ID
 FROM BOOK_ISSUE I
 WHERE I.ISSUE_STATUS = 'RETURNED'
@@ -58,9 +38,7 @@ FROM BOOK_RETURN R
 JOIN BOOK_ISSUE I ON I.ISSUE_ID = R.ISSUE_ID
 WHERE I.ISSUE_STATUS NOT IN ('RETURNED', 'LOST');
 
--- ---------------------------------------------------------------------------
--- 3. CONTROLLED NEGATIVE TESTS (Verify Triggers, Constraints and Business Rules)
--- ---------------------------------------------------------------------------
+-- 3. Negative tests (triggers and package rules)
 BEGIN
     DBMS_OUTPUT.PUT_LINE('=== RUNNING NEGATIVE SECURITY and INTEGRITY TESTS ===');
 
@@ -106,10 +84,8 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 4. LIVE INTEGRATED CIRCULATION and AUDIT TRIGGER TEST
--- ---------------------------------------------------------------------------
--- Issue Copy 2 to Member 5 via PKG_CIRCULATION, renew once, then return cleanly
+-- 4. Live issue -> renew -> return and audit trigger test
+-- Issue Copy 2 to Member 5, renew once, then return
 BEGIN
     PKG_CIRCULATION.ISSUE_BOOK(5, 2, 2);
     DBMS_OUTPUT.PUT_LINE('Issued Copy 2 to Member 5 via PKG_CIRCULATION.');
@@ -131,7 +107,7 @@ BEGIN
 END;
 /
 
--- Audit Trigger Test on MEMBER status update (suspend then reactivate Member 5)
+-- Test MEMBER_AUDIT trigger by toggling Member 5 status
 UPDATE MEMBER SET STATUS = 'SUSPENDED' WHERE MEMBER_ID = 5;
 UPDATE MEMBER SET STATUS = 'ACTIVE'    WHERE MEMBER_ID = 5;
 COMMIT;
@@ -141,9 +117,7 @@ SELECT AUDIT_ID, MEMBER_ID, ACTION_TYPE, OLD_STATUS, NEW_STATUS,
 FROM MEMBER_AUDIT
 ORDER BY AUDIT_ID;
 
--- ---------------------------------------------------------------------------
--- 5. FINAL MANAGEMENT REPORTS and PACKAGE REPORT EXECUTION
--- ---------------------------------------------------------------------------
+-- 5. Views and package reports
 SELECT * FROM VW_AVAILABLE_BOOKS ORDER BY TITLE;
 SELECT * FROM VW_CURRENT_ISSUES  ORDER BY DUE_DATE;
 SELECT * FROM VW_FINE_BALANCE    ORDER BY FINE_ID;

@@ -1,61 +1,17 @@
-# Week 10 — PL/SQL Fundamentals, Control Structures & Embedded SQL
+# Week 10: PL/SQL Basics & Control Flow
 
-> **SQL Companion:** [`week_10_plsql_fundamentals.sql`](../sql/week_10_plsql_fundamentals.sql)  
-> **Previous:** [Week 09 — Joins, Set Operations & Security](week_09_joins_set_operations_and_dcl.md) | **Next:** [Week 11 — Cursors & Exception Handling](week_11_cursors_and_exceptions.md)
+SQL: [week_10_plsql_fundamentals.sql](../sql/week_10_plsql_fundamentals.sql) | Output: [PDF](../output/week_10_output.pdf)
 
----
+## Block Structure
 
-## 1. Learning Objectives
+Anonymous PL/SQL blocks follow `DECLARE ... BEGIN ... EXCEPTION ... END;` terminated by `/` in SQL\*Plus / SQL Developer, with `SET SERVEROUTPUT ON` enabled for `DBMS_OUTPUT.PUT_LINE`.
 
-- Structure anonymous PL/SQL blocks (`DECLARE` / `BEGIN` / `EXCEPTION` / `END; /`).
-- Declare variables safely using `CONSTANT`, `%TYPE`, and `%ROWTYPE`.
-- Embed SQL (`SELECT INTO`, `UPDATE`) inside PL/SQL and inspect `SQL%ROWCOUNT`.
-- Implement branching (`IF–ELSIF–ELSE`, simple & searched `CASE`), iteration (`LOOP`, `WHILE`, `FOR`, `REVERSE FOR`), and nested blocks.
+## Covered in This Script
 
----
+1. Constants, scalar variables, and `%TYPE` / `%ROWTYPE` declarations (which pick up column type changes automatically).
+2. `SELECT INTO` reading `BOOK` and `MEMBER` rows.
+3. Branching with `IF / ELSIF / ELSE`, simple `CASE` on `COPY_STATUS`, and searched `CASE` for book price tiers.
+4. Loops: basic `LOOP ... EXIT WHEN`, `WHILE`, and `FOR ... IN REVERSE 1..3`.
+5. Nested blocks running an `UPDATE` on `MEMBER`, printing `SQL%ROWCOUNT`, and rolling back so sample data stays unchanged.
 
-## 2. Anatomy of an Oracle PL/SQL Block
-
-```sql
-SET SERVEROUTPUT ON;
-DECLARE
-    -- Optional: variables, constants, %TYPE / %ROWTYPE, cursors, exceptions
-BEGIN
-    -- Mandatory: procedural statements and embedded SQL
-EXCEPTION
-    -- Optional: runtime error handlers
-END;
-/
-```
-
-> Note: `/` on a new line tells SQL\*Plus / SQLcl to compile and execute the PL/SQL block buffer.
-
----
-
-## 3. Anchored Declarations (`%TYPE` and `%ROWTYPE`)
-
-Using `%TYPE` and `%ROWTYPE` preserves **logical data independence** in PL/SQL — if `BOOK.TITLE` expands from `VARCHAR2(250)` to `VARCHAR2(400)`, PL/SQL variables inherit the new length automatically:
-
-```sql
-DECLARE
-    V_BOOK BOOK%ROWTYPE;
-BEGIN
-    SELECT * INTO V_BOOK FROM BOOK WHERE BOOK_ID = 1;
-    DBMS_OUTPUT.PUT_LINE(V_BOOK.TITLE || ' — Rs. ' || V_BOOK.PRICE);
-END;
-/
-```
-
----
-
-## 4. Control Flow Covered in `week_10_plsql_fundamentals.sql`
-
-- **`IF / ELSIF / ELSE`:** Evaluates `MEMBER.STATUS` (`ACTIVE` vs `SUSPENDED` vs `INACTIVE`).
-- **Simple `CASE`:** Maps `BOOK_COPY.COPY_STATUS` to desk availability status.
-- **Searched `CASE`:** Categorizes `BOOK.PRICE` into budget/standard/premium tiers.
-- **Loops:** Basic `LOOP ... EXIT WHEN`, `WHILE ... LOOP`, and `FOR ... IN [REVERSE] 1..3 LOOP`.
-- **Nested Blocks:** Inner block checks available copy count and executes a rollback-safe `UPDATE` printing `SQL%ROWCOUNT`.
-
----
-
-**Previous:** [Week 09 — Joins, Set Operations & Security](week_09_joins_set_operations_and_dcl.md) | **Next:** [Week 11 — Cursors & Exception Handling](week_11_cursors_and_exceptions.md)
+Prev: [Week 09](week_09_joins_set_operations_and_dcl.md) | Next: [Week 11](week_11_cursors_and_exceptions.md)

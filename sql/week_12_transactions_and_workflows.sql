@@ -1,23 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 12 : TRANSACTION CONTROL and ATOMIC CIRCULATION WORKFLOWS
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Weeks 05 and 06 executed
--- =============================================================================
---
--- Demonstrates SAVEPOINT, partial ROLLBACK, COMMIT, row-level locking via
--- SELECT ... FOR UPDATE, consistency audits, and complete atomic Issue  and 
--- Return PL/SQL workflows using LIBRARY_POLICY rules.
--- =============================================================================
+-- Week 12: Transactions and circulation workflows
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05 and 06
 
-SET SERVEROUTPUT ON;
-SET DEFINE OFF;
-SET LINESIZE 180;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. SAVEPOINT, PARTIAL ROLLBACK and COMMIT PRACTICE
--- ---------------------------------------------------------------------------
+-- 1. SAVEPOINT, ROLLBACK TO, and COMMIT
 SAVEPOINT W12_START;
 
 UPDATE MEMBER SET PHONE = '9111111111' WHERE MEMBER_ID = 1;
@@ -33,9 +17,7 @@ WHERE MEMBER_ID = 1;
 ROLLBACK TO W12_START;
 COMMIT;
 
--- ---------------------------------------------------------------------------
--- 2. TRANSACTION INTEGRITY AUDIT QUERIES (Pre-workflow check)
--- ---------------------------------------------------------------------------
+-- 2. Consistency check queries
 -- Check 1: No physical copy may have more than 1 active ISSUED record
 SELECT COPY_ID, COUNT(*) AS ACTIVE_ISSUE_COUNT
 FROM BOOK_ISSUE
@@ -56,9 +38,7 @@ GROUP BY CP.COPY_ID, CP.ACCESSION_NO, CP.COPY_STATUS
 HAVING (CP.COPY_STATUS = 'ISSUED'  AND COUNT(I.ISSUE_ID) <> 1)
     OR (CP.COPY_STATUS <> 'ISSUED' AND COUNT(I.ISSUE_ID) > 0);
 
--- ---------------------------------------------------------------------------
--- 3. ATOMIC BOOK ISSUE TRANSACTION (Copy 1 -> Member 5, issued by User 2)
--- ---------------------------------------------------------------------------
+-- 3. Issue workflow (Copy 1 to Member 5, issued by User 2)
 DECLARE
     V_MEMBER_STATUS MEMBER.STATUS%TYPE;
     V_COPY_STATUS   BOOK_COPY.COPY_STATUS%TYPE;
@@ -126,9 +106,7 @@ EXCEPTION
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 4. ATOMIC BOOK RETURN TRANSACTION (Closes the active issue for Copy 1)
--- ---------------------------------------------------------------------------
+-- 4. Return workflow (closes active issue for Copy 1)
 DECLARE
     V_ISSUE_ID     BOOK_ISSUE.ISSUE_ID%TYPE;
     V_DUE_DATE     BOOK_ISSUE.DUE_DATE%TYPE;

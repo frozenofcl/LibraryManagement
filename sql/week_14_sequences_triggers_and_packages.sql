@@ -1,24 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 14 : SEQUENCES, TRIGGERS, PACKAGES, VIEWS and PERFORMANCE INDEXES
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 11g+ SQL*Plus
--- Prereq  : Weeks 05, 06, and 13 executed
--- =============================================================================
---
--- Creates 14 sequences, 13 BEFORE INSERT key-generation triggers, the
--- MEMBER_AUDIT table and trigger, book price validation trigger, compound
--- payment-validation trigger, PKG_CIRCULATION, PKG_REPORTS, 10 indexes
--- (including a function-based active-loan unique index), and 3 reporting views.
--- =============================================================================
+-- Week 14: Sequences, triggers, packages, indexes, and views
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05, 06, and 13
 
-SET SERVEROUTPUT ON;
-SET DEFINE OFF;
-SET LINESIZE 180;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. SEQUENCES FOR AUTOMATIC PRIMARY KEY GENERATION (14 Sequences)
--- ---------------------------------------------------------------------------
+-- 1. Sequences (14 total)
 CREATE SEQUENCE SEQ_CATEGORY     START WITH 100 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE SEQ_PUBLISHER    START WITH 100 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE SEQ_AUTHOR       START WITH 100 INCREMENT BY 1 NOCACHE;
@@ -34,9 +17,7 @@ CREATE SEQUENCE SEQ_FINE         START WITH 100 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE SEQ_PAYMENT      START WITH 100 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE SEQ_MEMBER_AUDIT START WITH 1   INCREMENT BY 1 NOCACHE;
 
--- ---------------------------------------------------------------------------
--- 2. BEFORE INSERT AUTO-KEY TRIGGERS (13 Core Entity Key Triggers)
--- ---------------------------------------------------------------------------
+-- 2. BEFORE INSERT key triggers (13 tables)
 CREATE OR REPLACE TRIGGER TRG_CATEGORY_BI
 BEFORE INSERT ON CATEGORY FOR EACH ROW
 BEGIN
@@ -172,9 +153,7 @@ BEGIN
 END;
 /
 
--- ---------------------------------------------------------------------------
--- 3. AUDIT TABLE and BUSINESS VALIDATION TRIGGERS
--- ---------------------------------------------------------------------------
+-- 3. Audit table and validation triggers
 CREATE TABLE MEMBER_AUDIT (
     AUDIT_ID     NUMBER(10)    NOT NULL,
     MEMBER_ID    NUMBER(10),
@@ -210,7 +189,7 @@ BEGIN
 END;
 /
 
--- Compound trigger avoids ORA-04091 mutating-table errors for both single and bulk inserts
+-- Compound trigger avoids ORA-04091 mutating-table errors on multi-row inserts
 CREATE OR REPLACE TRIGGER TRG_PAYMENT_VALIDATE
 FOR INSERT ON FINE_PAYMENT
 COMPOUND TRIGGER
@@ -255,9 +234,7 @@ COMPOUND TRIGGER
 END TRG_PAYMENT_VALIDATE;
 /
 
--- ---------------------------------------------------------------------------
--- 4. PL/SQL PACKAGES: PKG_CIRCULATION and PKG_REPORTS
--- ---------------------------------------------------------------------------
+-- 4. Packages: PKG_CIRCULATION and PKG_REPORTS
 CREATE OR REPLACE PACKAGE PKG_CIRCULATION AS
     PROCEDURE ISSUE_BOOK(P_MEMBER_ID NUMBER, P_COPY_ID NUMBER, P_STAFF_ID NUMBER);
     PROCEDURE RENEW_BOOK(P_ISSUE_ID NUMBER);
@@ -499,9 +476,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_REPORTS AS
 END PKG_REPORTS;
 /
 
--- ---------------------------------------------------------------------------
--- 5. INDEXES (9 Performance Indexes + 1 Active-Loan Unique Index = 10)
--- ---------------------------------------------------------------------------
+-- 5. Indexes (9 B-tree + 1 active-loan unique index)
 CREATE INDEX IDX_BOOK_TITLE        ON BOOK(TITLE);
 CREATE INDEX IDX_BOOK_CATEGORY     ON BOOK(CATEGORY_ID);
 CREATE INDEX IDX_COPY_BOOK         ON BOOK_COPY(BOOK_ID);
@@ -512,13 +487,11 @@ CREATE INDEX IDX_ISSUE_DUE_DATE    ON BOOK_ISSUE(DUE_DATE);
 CREATE INDEX IDX_FINE_STATUS       ON FINE(FINE_STATUS);
 CREATE INDEX IDX_PAYMENT_FINE      ON FINE_PAYMENT(FINE_ID);
 
--- Enforces at most ONE active ('ISSUED') issue per physical copy in Oracle
+-- Allow at most one active ISSUED row per copy
 CREATE UNIQUE INDEX UQ_ACTIVE_COPY_ISSUE
     ON BOOK_ISSUE (CASE WHEN ISSUE_STATUS = 'ISSUED' THEN COPY_ID END);
 
--- ---------------------------------------------------------------------------
--- 6. REPORTING VIEWS (External Schema Layer)
--- ---------------------------------------------------------------------------
+-- 6. Reporting views
 CREATE OR REPLACE VIEW VW_AVAILABLE_BOOKS AS
 SELECT B.BOOK_ID,
        B.ISBN,
@@ -563,9 +536,7 @@ JOIN MEMBER M           ON M.MEMBER_ID = I.MEMBER_ID
 LEFT JOIN FINE_PAYMENT P ON P.FINE_ID  = F.FINE_ID
 GROUP BY F.FINE_ID, F.ISSUE_ID, M.MEMBER_NO, M.FIRST_NAME, M.LAST_NAME, F.AMOUNT, F.FINE_STATUS;
 
--- ---------------------------------------------------------------------------
--- 7. OPTIONAL ROLE GRANTS FOR REPORTING VIEWS and PACKAGES
--- ---------------------------------------------------------------------------
+-- 7. Optional role grants for views and packages
 -- GRANT SELECT ON VW_AVAILABLE_BOOKS TO LIB_READ_ROLE;
 -- GRANT SELECT ON VW_CURRENT_ISSUES  TO LIB_STAFF_ROLE;
 -- GRANT SELECT ON VW_FINE_BALANCE    TO LIB_STAFF_ROLE;

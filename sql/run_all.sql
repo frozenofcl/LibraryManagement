@@ -1,24 +1,6 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- MASTER EXECUTION SCRIPT (SQL*Plus / SQLcl)
--- Target  : Oracle Database 21c XE (XEPDB1)
--- Usage   : Connect as application schema owner (e.g., LIB_ADMIN) inside sql/
---           SQL> @run_all.sql
--- =============================================================================
---
--- Prerequisites:
---   Run the DBA setup block in week_04_oracle_setup_and_security.sql once as
---   SYSDBA in XEPDB1 to provision LIBRARY_TS and LIB_ADMIN.
---   If re-running on an existing LIB_ADMIN schema, uncomment the DROP block in
---   week_05_ddl_tables_and_constraints.sql (and drop old sequences/packages)
---   or run in a fresh schema.
--- =============================================================================
-
-SET DEFINE OFF;
-
-PROMPT =========================================================================
-PROMPT  STARTING ONLINE LIBRARY MANAGEMENT SYSTEM (WEEKS 01 - 15)
-PROMPT =========================================================================
+-- Master script to run Weeks 01-15 in order (Oracle 21c XE / XEPDB1)
+-- Connect as LIB_ADMIN inside sql/ and run: @run_all.sql
+-- Prerequisite: run the DBA block in week_04_oracle_setup_and_security.sql once as SYSDBA.
 
 PROMPT [Week 01] Requirement Analysis and Session Environment Check...
 @@week_01_requirement_analysis.sql
@@ -64,7 +46,3 @@ PROMPT [Week 14] Sequences, Triggers, Packages, Views and Indexes...
 
 PROMPT [Week 15] Integration Testing and Final Reports...
 @@week_15_integration_testing_and_reports.sql
-
-PROMPT =========================================================================
-PROMPT  COMPLETED ALL 15 WEEKS SUCCESSFULLY
-PROMPT =========================================================================

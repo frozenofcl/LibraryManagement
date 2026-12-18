@@ -1,88 +1,32 @@
-# Week 01 — Requirement Analysis & Software Requirement Specification (SRS)
+# Week 01: Requirement Analysis & SRS
 
-> **SQL Companion:** [`week_01_requirement_analysis.sql`](../sql/week_01_requirement_analysis.sql)  
-> **Target Environment:** Oracle Database 21c XE (`XEPDB1`) / SQL\*Plus / SQLcl  
-> **Next:** [Week 02 — Entities, Attributes & Database Architecture](week_02_entities_and_database_architecture.md)
+SQL: [week_01_requirement_analysis.sql](../sql/week_01_requirement_analysis.sql) | Output: [PDF](../output/week_01_output.pdf)
 
----
+## Why a Database
 
-## 1. Learning Objectives
+Paper registers and spreadsheets run into duplicate member entries, no copy-level tracking (accession numbers, shelf locations, damaged or lost state), manual fine calculation errors, double-issued books, and no access control. Moving to Oracle SQL and PL/SQL puts the rules directly inside the database.
 
-- Analyze the operational workflow of a college library before writing database code.
-- Identify system stakeholders, functional modules, inputs, outputs, and business rules.
-- Map real-world library requirements directly to relational database entities.
-- Produce a structured Software Requirement Specification (SRS) baseline for design.
+## Actors
 
----
+- Admin: manages roles, user accounts, and `LIBRARY_POLICY` settings.
+- Librarian: maintains catalog/copies, registers members, handles issues, returns, and fine payments.
+- Member (Student/Faculty): searches books and views own loans and fines.
+- DBA: sets up `LIBRARY_TS`, schemas, roles, and backups in `XEPDB1`.
 
-## 2. Problem Statement & Motivation
+## Modules & Tables
 
-Maintaining library operations through paper registers or disconnected spreadsheets causes recurring operational problems:
+- Catalog & Copies: `CATEGORY`, `PUBLISHER`, `AUTHOR`, `BOOK`, `BOOK_AUTHOR`, `BOOK_COPY`
+- Members & Accounts: `MEMBER`, `APP_ROLE`, `USER_ACCOUNT`
+- Circulation & Policy: `LIBRARY_POLICY`, `BOOK_ISSUE`, `BOOK_RETURN`
+- Fines & Payments: `FINE`, `FINE_PAYMENT`
 
-- Duplicate member registrations and inconsistent contact records.
-- Inability to track **individual physical copies** (`ACCESSION_NO`, shelf rack location, and damaged/lost status) separately from catalog titles.
-- Manual calculation errors for due dates and overdue fines.
-- Concurrent double-lending risks when copy availability is not enforced atomically.
-- Lack of role-based access control and audit trails for sensitive actions.
+## Core Rules
 
-The **Online Library Management System** solves these issues using a centralized **Oracle SQL & PL/SQL** database that enforces integrity rules, automates circulation workflows, and generates live reports.
+- Only `ACTIVE` members can borrow, and only `AVAILABLE` copies can be issued.
+- One physical copy (`COPY_ID`) can have at most one open `ISSUED` loan at a time.
+- `DUE_DATE >= ISSUE_DATE`, using `LIBRARY_POLICY.LOAN_DAYS`.
+- Active loans per member cannot exceed `LIBRARY_POLICY.MAX_ACTIVE_LOANS`.
+- Late returns create a fine: `(RETURN_DATE - DUE_DATE) * FINE_PER_DAY`.
+- Total payments in `FINE_PAYMENT` for a fine cannot exceed `FINE.AMOUNT`.
 
----
-
-## 3. System Stakeholders & Actors
-
-| Actor | Role in Library | Primary Database Capabilities |
-| :--- | :--- | :--- |
-| **Administrator** | System & policy owner | Manage user accounts, roles, and active `LIBRARY_POLICY` rules |
-| **Librarian** | Daily circulation staff | Register members, manage catalog/copies, issue/return books, collect fines |
-| **Student / Faculty** | Library borrower (`MEMBER`) | Search catalog, check copy availability, view active loans & fine balance |
-| **Database Administrator (DBA)** | Infrastructure & security | Provision tablespaces, Oracle accounts, roles, backups, and recovery |
-
----
-
-## 4. Major Functional Modules
-
-1. **Catalog & Physical Inventory:** Categories, publishers, authors, book titles (ISBN, price, edition), M:N authorship, and copy-level accession tracking.
-2. **Member & Portal Account Management:** Student/faculty/staff profiles linked optionally (`0..1`) to login accounts (`USER_ACCOUNT`) and roles (`APP_ROLE`).
-3. **Circulation & Policy Engine:** Loan issuance, policy-governed renewals, returns with copy condition inspection, and automated overdue calculations.
-4. **Fine Assessment & Payment Ledger:** Overdue fine tracking supporting full, partial, or waived settlements across cash, card, UPI, and bank modes.
-5. **Reporting & Security:** Views (`VW_AVAILABLE_BOOKS`, `VW_CURRENT_ISSUES`, `VW_FINE_BALANCE`), PL/SQL report packages, audit trails, and least-privilege Oracle roles.
-
----
-
-## 5. Requirement-to-Entity Mapping
-
-| Business Requirement | Target Oracle Table(s) |
-| :--- | :--- |
-| Classify books by subject domain | `CATEGORY` |
-| Track publishing house metadata | `PUBLISHER` |
-| Support multiple authors per book | `AUTHOR`, `BOOK_AUTHOR` |
-| Maintain catalog metadata & replacement price | `BOOK` |
-| Track each physical copy on library shelves | `BOOK_COPY` |
-| Register student, faculty, and staff borrowers | `MEMBER` |
-| Authenticate portal/desk users & assign roles | `APP_ROLE`, `USER_ACCOUNT` |
-| Configure loan duration, max loans, and daily fine rate | `LIBRARY_POLICY` |
-| Record book borrowing & renewal history | `BOOK_ISSUE` |
-| Record book return date & physical condition | `BOOK_RETURN` |
-| Assess overdue penalties & track partial/full payments | `FINE`, `FINE_PAYMENT` |
-
----
-
-## 6. Core Business Rules
-
-- Only **`ACTIVE`** members may borrow books; **`SUSPENDED`** or **`INACTIVE`** members are blocked.
-- Only **`AVAILABLE`** physical copies (`BOOK_COPY`) may be issued; a copy can have at most **one** active (`ISSUED`) loan at any point in time.
-- Every loan must satisfy `DUE_DATE >= ISSUE_DATE`, computed dynamically from `LIBRARY_POLICY.LOAN_DAYS`.
-- Active borrowing count per member cannot exceed `LIBRARY_POLICY.MAX_ACTIVE_LOANS`.
-- Returning a book past `DUE_DATE` automatically assesses a fine equal to `(RETURN_DATE - DUE_DATE) * FINE_PER_DAY`.
-- Cumulative rows in `FINE_PAYMENT` for a single fine cannot exceed `FINE.AMOUNT`.
-
----
-
-## 7. Practical Deliverable & Verification
-
-Run [`week_01_requirement_analysis.sql`](../sql/week_01_requirement_analysis.sql) in SQL\*Plus / SQLcl to confirm your Oracle session, container (`XEPDB1`), and print the SRS summary checklist.
-
----
-
-**Next:** [Week 02 — Entities, Attributes & Database Architecture](week_02_entities_and_database_architecture.md)
+Next: [Week 02](week_02_entities_and_database_architecture.md)

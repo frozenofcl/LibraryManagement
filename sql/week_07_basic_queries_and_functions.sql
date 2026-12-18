@@ -1,22 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 07 : BASIC SQL QUERIES, OPERATORS and BUILT-IN ORACLE FUNCTIONS
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Weeks 05 and 06 executed
--- =============================================================================
---
--- Demonstrates SELECT, WHERE, ORDER BY, arithmetic expressions, CASE,
--- special operators (BETWEEN, IN, LIKE, IS NULL), character/number/date/
--- conversion functions, NVL, and SQL*Plus substitution variables.
--- =============================================================================
+-- Week 07: Basic queries, operators, and built-in functions
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05 and 06
 
-SET PAGESIZE 100;
-SET LINESIZE 180;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. BASIC FILTERING, COMPARISON and LOGICAL OPERATORS
--- ---------------------------------------------------------------------------
+-- 1. Filtering and operators
 SELECT MEMBER_NO, FIRST_NAME, LAST_NAME, MEMBER_TYPE, STATUS
 FROM MEMBER
 WHERE STATUS = 'ACTIVE'
@@ -52,9 +37,7 @@ SELECT BOOK_ID, TITLE, CATEGORY_ID
 FROM BOOK
 WHERE NOT CATEGORY_ID = 1;
 
--- ---------------------------------------------------------------------------
--- 2. ARITHMETIC EXPRESSIONS and DERIVED COLUMNS
--- ---------------------------------------------------------------------------
+-- 2. Arithmetic expressions
 SELECT BOOK_ID,
        TITLE,
        PRICE AS ORIGINAL_PRICE,
@@ -71,9 +54,7 @@ FROM BOOK_ISSUE
 WHERE ISSUE_STATUS = 'ISSUED'
 ORDER BY DUE_DATE;
 
--- ---------------------------------------------------------------------------
--- 3. CONDITIONAL DISPLAY WITH CASE EXPRESSIONS
--- ---------------------------------------------------------------------------
+-- 3. CASE expressions
 SELECT MEMBER_NO,
        FIRST_NAME || ' ' || LAST_NAME AS FULL_NAME,
        STATUS,
@@ -98,9 +79,7 @@ SELECT ACCESSION_NO,
 FROM BOOK_COPY
 ORDER BY COPY_ID;
 
--- ---------------------------------------------------------------------------
--- 4. CHARACTER FUNCTIONS (UPPER, LOWER, INITCAP, LENGTH, SUBSTR, INSTR, TRIM)
--- ---------------------------------------------------------------------------
+-- 4. Character functions
 SELECT BOOK_ID,
        UPPER(TITLE)  AS UPPER_TITLE,
        LOWER(TITLE)  AS LOWER_TITLE,
@@ -117,9 +96,7 @@ SELECT MEMBER_NO,
 FROM MEMBER
 ORDER BY MEMBER_ID;
 
--- ---------------------------------------------------------------------------
--- 5. NUMBER, DATE and CONVERSION FUNCTIONS
--- ---------------------------------------------------------------------------
+-- 5. Number, date, and conversion functions
 SELECT ROUND(123.456, 2) AS ROUND_VAL,
        TRUNC(123.456, 2) AS TRUNC_VAL,
        MOD(17, 5)        AS MOD_VAL,
@@ -146,10 +123,8 @@ SELECT TO_CHAR(BOOK_ID) AS BOOK_ID_TEXT,
 FROM BOOK
 WHERE BOOK_ID = 1;
 
--- ---------------------------------------------------------------------------
--- 6. SQL*PLUS SUBSTITUTION VARIABLES (Interactive Demonstration)
--- ---------------------------------------------------------------------------
--- Uncomment in SQL*Plus / SQL Developer to test runtime substitution prompts:
+-- 6. Substitution variable example (SQL*Plus / SQL Developer)
+-- Uncomment to test runtime prompt:
 -- SET DEFINE ON;
 -- ACCEPT P_CAT_ID NUMBER PROMPT 'Enter Category ID (1-5): '
 -- SELECT BOOK_ID, TITLE, PRICE FROM BOOK WHERE CATEGORY_ID = &P_CAT_ID;

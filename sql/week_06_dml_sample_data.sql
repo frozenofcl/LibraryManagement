@@ -1,26 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 06 : SAMPLE DATA POPULATION, DML and TRANSACTION PRACTICE
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Week 05 core tables created
--- =============================================================================
---
--- Populates all 14 core tables in parent-first dependency order with rich
--- realistic test scenarios (active loans, overdue loans, partial/paid/unpaid
--- fines, members with and without portal accounts, NULL email test case).
--- Also demonstrates INSERT, UPDATE, DELETE, ORA-02292 FK protection, and
--- SAVEPOINT / ROLLBACK / COMMIT transaction control.
--- =============================================================================
+-- Week 06: Sample data and DML practice
+-- Oracle 21c XE (XEPDB1) | Prereq: Week 05 tables
 
-SET SERVEROUTPUT ON;
-SET DEFINE OFF;
-SET FEEDBACK ON;
-SET LINESIZE 180;
-SET PAGESIZE 100;
-
--- ---------------------------------------------------------------------------
--- 1. MASTER and LOOKUP DATA
--- ---------------------------------------------------------------------------
+-- 1. Categories, publishers, authors
 INSERT INTO CATEGORY (CATEGORY_ID, CATEGORY_NAME, DESCRIPTION) VALUES
     (1, 'Database Systems', 'Relational modeling, SQL, PL/SQL, and transaction processing');
 INSERT INTO CATEGORY (CATEGORY_ID, CATEGORY_NAME, DESCRIPTION) VALUES
@@ -52,9 +33,7 @@ INSERT INTO AUTHOR (AUTHOR_ID, AUTHOR_NAME, EMAIL, COUNTRY, BIOGRAPHY) VALUES
 INSERT INTO AUTHOR (AUTHOR_ID, AUTHOR_NAME, EMAIL, COUNTRY, BIOGRAPHY) VALUES
     (6, 'B.S. Grewal', 'grewal@authors.example', 'India', 'Author of Higher Engineering Mathematics');
 
--- ---------------------------------------------------------------------------
--- 2. BOOKS, BOOK_AUTHOR (M:N), AND PHYSICAL COPIES (BOOK_COPY)
--- ---------------------------------------------------------------------------
+-- 2. Books, book_author, and physical copies
 INSERT INTO BOOK (BOOK_ID, ISBN, TITLE, EDITION, PUBLICATION_YEAR, LANGUAGE, PRICE, CATEGORY_ID, PUBLISHER_ID, DESCRIPTION) VALUES
     (1, '9780078022159', 'Database System Concepts', '7th', 2020, 'English', 750.00, 1, 1, 'Comprehensive guide to relational databases and SQL');
 INSERT INTO BOOK (BOOK_ID, ISBN, TITLE, EDITION, PUBLICATION_YEAR, LANGUAGE, PRICE, CATEGORY_ID, PUBLISHER_ID, DESCRIPTION) VALUES
@@ -70,7 +49,7 @@ INSERT INTO BOOK (BOOK_ID, ISBN, TITLE, EDITION, PUBLICATION_YEAR, LANGUAGE, PRI
 INSERT INTO BOOK (BOOK_ID, ISBN, TITLE, EDITION, PUBLICATION_YEAR, LANGUAGE, PRICE, CATEGORY_ID, PUBLISHER_ID, DESCRIPTION) VALUES
     (7, '9788193328491', 'Higher Engineering Mathematics', '44th', 2021, 'English', 610.00, 5, 2, 'Linear algebra, calculus, probability, and transforms');
 
--- Notice Book 2 has TWO authors (demonstrating genuine M:N relationship!)
+-- Book 2 has two authors (M:N)
 INSERT INTO BOOK_AUTHOR (BOOK_ID, AUTHOR_ID) VALUES (1, 1);
 INSERT INTO BOOK_AUTHOR (BOOK_ID, AUTHOR_ID) VALUES (2, 2);
 INSERT INTO BOOK_AUTHOR (BOOK_ID, AUTHOR_ID) VALUES (2, 3);
@@ -80,7 +59,7 @@ INSERT INTO BOOK_AUTHOR (BOOK_ID, AUTHOR_ID) VALUES (5, 5);
 INSERT INTO BOOK_AUTHOR (BOOK_ID, AUTHOR_ID) VALUES (6, 1);
 INSERT INTO BOOK_AUTHOR (BOOK_ID, AUTHOR_ID) VALUES (7, 6);
 
--- Physical copies (Copies 3, 5, 7 start ISSUED to match active loans below; Copy 9 is DAMAGED)
+-- Copies 3, 5, 7 start ISSUED; Copy 9 is DAMAGED
 INSERT INTO BOOK_COPY (COPY_ID, BOOK_ID, ACCESSION_NO, LOCATION_CODE, COPY_STATUS, ACQUIRED_DATE) VALUES
     (1, 1, 'ACC-DBMS-001', 'RACK-A1', 'AVAILABLE', DATE '2026-01-10');
 INSERT INTO BOOK_COPY (COPY_ID, BOOK_ID, ACCESSION_NO, LOCATION_CODE, COPY_STATUS, ACQUIRED_DATE) VALUES
@@ -100,9 +79,7 @@ INSERT INTO BOOK_COPY (COPY_ID, BOOK_ID, ACCESSION_NO, LOCATION_CODE, COPY_STATU
 INSERT INTO BOOK_COPY (COPY_ID, BOOK_ID, ACCESSION_NO, LOCATION_CODE, COPY_STATUS, ACQUIRED_DATE) VALUES
     (9, 7, 'ACC-MATH-001', 'RACK-E1', 'DAMAGED',   DATE '2026-03-01');
 
--- ---------------------------------------------------------------------------
--- 3. MEMBERS, ROLES, USER ACCOUNTS and LIBRARY POLICY
--- ---------------------------------------------------------------------------
+-- 3. Members, roles, user accounts, policy
 INSERT INTO MEMBER (MEMBER_ID, MEMBER_NO, FIRST_NAME, LAST_NAME, MEMBER_TYPE, DEPARTMENT, EMAIL, PHONE, ADDRESS, JOIN_DATE, STATUS) VALUES
     (1, '24CT001', 'Arun',    'Kumar',   'STUDENT', 'Computer Technology', 'arun.kumar@college.edu',  '9000010001', 'Erode, TN',      DATE '2026-06-01', 'ACTIVE');
 INSERT INTO MEMBER (MEMBER_ID, MEMBER_NO, FIRST_NAME, LAST_NAME, MEMBER_TYPE, DEPARTMENT, EMAIL, PHONE, ADDRESS, JOIN_DATE, STATUS) VALUES
@@ -123,7 +100,7 @@ INSERT INTO APP_ROLE (ROLE_ID, ROLE_NAME, DESCRIPTION) VALUES
 INSERT INTO APP_ROLE (ROLE_ID, ROLE_NAME, DESCRIPTION) VALUES
     (3, 'MEMBER',    'Student/faculty portal access for catalog search and loan history');
 
--- Note: Password hashes below are placeholders for academic database demonstration.
+-- Placeholder hashes for sample data
 INSERT INTO USER_ACCOUNT (USER_ID, USERNAME, PASSWORD_HASH, ROLE_ID, MEMBER_ID, ACCOUNT_STATUS, CREATED_DATE) VALUES
     (1, 'admin_demo',     'hash_placeholder_admin', 1, NULL, 'ACTIVE', DATE '2026-06-01');
 INSERT INTO USER_ACCOUNT (USER_ID, USERNAME, PASSWORD_HASH, ROLE_ID, MEMBER_ID, ACCOUNT_STATUS, CREATED_DATE) VALUES
@@ -136,9 +113,7 @@ INSERT INTO USER_ACCOUNT (USER_ID, USERNAME, PASSWORD_HASH, ROLE_ID, MEMBER_ID, 
 INSERT INTO LIBRARY_POLICY (POLICY_ID, POLICY_NAME, LOAN_DAYS, MAX_ACTIVE_LOANS, FINE_PER_DAY, MAX_RENEWALS, EFFECTIVE_FROM, ACTIVE_FLAG) VALUES
     (1, 'Standard Academic Loan Policy', 14, 3, 5.00, 1, DATE '2026-01-01', 'Y');
 
--- ---------------------------------------------------------------------------
--- 4. CIRCULATION TRANSACTIONS, RETURNS, FINES and PAYMENTS
--- ---------------------------------------------------------------------------
+-- 4. Issues, returns, fines, payments
 -- Issue 1: Returned on time (no fine)
 INSERT INTO BOOK_ISSUE (ISSUE_ID, MEMBER_ID, COPY_ID, ISSUE_DATE, DUE_DATE, ISSUED_BY, ISSUE_STATUS, RENEWAL_COUNT) VALUES
     (1, 1, 1, DATE '2026-10-01', DATE '2026-10-15', 2, 'RETURNED', 0);
@@ -193,10 +168,8 @@ INSERT INTO FINE_PAYMENT (PAYMENT_ID, FINE_ID, PAYMENT_DATE, AMOUNT, PAYMENT_MOD
 
 COMMIT;
 
--- ---------------------------------------------------------------------------
--- 5. DML PRACTICE: INSERT, UPDATE, DELETE and TRANSACTION ROLLBACK
--- ---------------------------------------------------------------------------
--- Insert temporary test member, update phone, then cleanly delete or rollback
+-- 5. DML and transaction rollback practice
+-- Insert a temporary member, update phone, then roll back and delete
 INSERT INTO MEMBER (MEMBER_ID, MEMBER_NO, FIRST_NAME, LAST_NAME, MEMBER_TYPE, DEPARTMENT, EMAIL, PHONE, JOIN_DATE, STATUS) VALUES
     (99, '24CT099', 'Naveen', 'Prakash', 'STUDENT', 'Computer Technology', 'naveen.p@college.edu', '9000010099', SYSDATE, 'ACTIVE');
 
@@ -206,21 +179,21 @@ UPDATE MEMBER
 SET PHONE = '9888800099'
 WHERE MEMBER_ID = 99;
 
--- Verify uncommitted change within current session
+-- Check uncommitted change in current session
 SELECT MEMBER_ID, MEMBER_NO, FIRST_NAME, PHONE
 FROM MEMBER
 WHERE MEMBER_ID = 99;
 
--- Undo UPDATE back to SAVEPOINT, then delete the temporary row safely
+-- Undo UPDATE back to SAVEPOINT, then remove temp row
 ROLLBACK TO AFTER_TEST_INSERT;
 DELETE FROM MEMBER WHERE MEMBER_ID = 99;
 COMMIT;
 
--- Referential Integrity Demonstration (uncomment to observe ORA-02292):
+-- FK protection test (uncomment to see ORA-02292):
 -- DELETE FROM MEMBER WHERE MEMBER_ID = 1;
 -- Expected: ORA-02292: integrity constraint (FK_ISSUE_MEMBER) violated - child record found
 
--- Verify final populated row counts
+-- Check row counts across all 14 tables
 SELECT 'CATEGORY' AS TABLE_NAME, COUNT(*) AS ROW_CNT FROM CATEGORY UNION ALL
 SELECT 'PUBLISHER', COUNT(*) FROM PUBLISHER UNION ALL
 SELECT 'AUTHOR', COUNT(*) FROM AUTHOR UNION ALL

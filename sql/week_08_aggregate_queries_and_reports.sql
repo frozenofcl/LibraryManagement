@@ -1,22 +1,7 @@
--- =============================================================================
--- ONLINE LIBRARY MANAGEMENT SYSTEM
--- WEEK 08 : AGGREGATE FUNCTIONS, GROUP BY, HAVING and ANALYTICAL REPORTS
--- Target  : Oracle Database 21c XE (XEPDB1) / Oracle 9i+ SQL*Plus
--- Prereq  : Weeks 05 and 06 executed
--- =============================================================================
---
--- Demonstrates COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING, NVL with
--- aggregates, and management-ready library inventory, loan, and fine reports.
--- =============================================================================
+-- Week 08: Aggregate queries, GROUP BY, and reports
+-- Oracle 21c XE (XEPDB1) | Prereq: Weeks 05 and 06
 
-SET PAGESIZE 100;
-SET DEFINE OFF;
-SET LINESIZE 180;
-SET FEEDBACK ON;
-
--- ---------------------------------------------------------------------------
--- 1. SYSTEM-WIDE SCALAR AGGREGATES
--- ---------------------------------------------------------------------------
+-- 1. Scalar aggregates
 SELECT COUNT(*) AS TOTAL_BOOK_TITLES FROM BOOK;
 SELECT COUNT(*) AS TOTAL_PHYSICAL_COPIES FROM BOOK_COPY;
 SELECT COUNT(*) AS TOTAL_MEMBERS FROM MEMBER;
@@ -29,9 +14,7 @@ SELECT COUNT(*)           AS CATALOG_TITLES,
        MAX(PRICE)         AS HIGHEST_PRICE
 FROM BOOK;
 
--- ---------------------------------------------------------------------------
--- 2. GROUP BY and HAVING ON CATALOG and INVENTORY
--- ---------------------------------------------------------------------------
+-- 2. GROUP BY and HAVING on catalog and copies
 -- Books per category (including categories with zero books via LEFT JOIN)
 SELECT C.CATEGORY_ID,
        C.CATEGORY_NAME,
@@ -69,9 +52,7 @@ LEFT JOIN BOOK_COPY CP ON CP.BOOK_ID = B.BOOK_ID
 GROUP BY B.BOOK_ID, B.TITLE, B.PRICE
 ORDER BY B.BOOK_ID;
 
--- ---------------------------------------------------------------------------
--- 3. MEMBER, CIRCULATION and OVERDUE ANALYTICS
--- ---------------------------------------------------------------------------
+-- 3. Member, loan, and overdue summaries
 SELECT MEMBER_TYPE,
        STATUS,
        COUNT(*) AS MEMBER_COUNT
@@ -96,9 +77,7 @@ FROM BOOK_ISSUE
 WHERE ISSUE_STATUS = 'ISSUED'
   AND DUE_DATE < TRUNC(SYSDATE);
 
--- ---------------------------------------------------------------------------
--- 4. FINE and PAYMENT COLLECTION SUMMARIES
--- ---------------------------------------------------------------------------
+-- 4. Fine and payment summaries
 SELECT FINE_STATUS,
        COUNT(*) AS FINE_COUNT,
        SUM(AMOUNT) AS TOTAL_ASSESSED_AMOUNT
